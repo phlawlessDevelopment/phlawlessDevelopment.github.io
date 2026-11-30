@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ccg-coach: a post-game coach for MTG Arena &ndash; Phlawless Development</title>
-<meta name="description" content="ccg-coach rebuilds MTG Arena matches from the game log into a plain record, then hands a short, fact-checked brief to a language model for coaching. Written in Rust, with a CLI and a terminal UI.">
+<title>ccg-coach: a post-game coach for MTG Arena | Phlawless Development</title>
+<meta name="description" content="ccg-coach rebuilds MTG Arena matches from the game log into a plain record, then gives a language model a short, fact-checked brief to coach from. Written in Rust, with a CLI and a terminal UI.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="ccg-coach: a post-game coach for MTG Arena &amp;ndash; Phlawless Development">
-<meta property="og:description" content="ccg-coach rebuilds MTG Arena matches from the game log into a plain record, then hands a short, fact-checked brief to a language model for coaching. Written in Rust, with a CLI and a terminal UI.">
+<meta property="og:title" content="ccg-coach: a post-game coach for MTG Arena | Phlawless Development">
+<meta property="og:description" content="ccg-coach rebuilds MTG Arena matches from the game log into a plain record, then gives a language model a short, fact-checked brief to coach from. Written in Rust, with a CLI and a terminal UI.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/ccg-coach/timeline.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/ccg-coach/">
 <meta name="theme-color" content="#1d2021">
@@ -35,12 +35,12 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span>ccg-coach</p>
   <h1>ccg-coach</h1>
-  <p class="summary">A post-game coach for MTG Arena that only talks about what actually happened in the match.</p>
+  <p class="summary">A post-game coach for MTG Arena that only talks about what happened in the match.</p>
   <ul class="stack" aria-label="Technologies"><li>Rust</li><li>Ratatui</li><li>SQLite</li><li>LLM</li></ul>
 </header>
 
 <figure class="mat hero">
-  <img src="/ccg-coach/timeline.webp" width="1614" height="1055" alt="The ccg-coach terminal UI in Gruvbox colours: a list of play sessions on the left, and on the right the timeline of a 17-turn win, with the key turns, the opponent&rsquo;s spells by turn and a section for what can&rsquo;t be known from the log." loading="eager">
+  <img src="/ccg-coach/timeline.webp" width="1614" height="1055" alt="The ccg-coach terminal UI in Gruvbox colours. A list of play sessions is on the left. On the right is the timeline of a 17-turn win, with the key turns, the opponent's spells by turn and a section for what can't be known from the log." loading="eager">
 </figure>
 
 <div class="writeup">
@@ -61,30 +61,30 @@
     </dl>
   </aside>
   <article class="prose">
-<p class="lede">I play a lot of digital card games. I&rsquo;ve worked my way through Hearthstone, Pok&eacute;mon, Yu-Gi-Oh and MTG Arena, and I&rsquo;ve been trying to approach them a bit more analytically. Arena writes a really detailed log while you play, so the idea was a coach that reads it after a match or two and that I can then ask why I lost. It doesn&rsquo;t need to be real-time, it&rsquo;s for after the game.</p>
-<p>ccg-coach reads the log, rebuilds each match turn by turn and stores a plain record of who cast what and when. You can read that record yourself, or ask a model to coach you on it. The first version came together in a day (7 September) in OpenCode, and I use it from a button on my desktop bar.</p>
+<p class="lede">I play a lot of digital card games. I've worked my way through Hearthstone, Pok&eacute;mon, Yu-Gi-Oh and MTG Arena, and I've been trying to approach them more analytically. Arena writes a very detailed log while you play. So the idea was a coach that reads it after a match or two, and that I can then ask why I lost. It doesn't need to be real-time, because it's for after the game.</p>
+<p>ccg-coach reads the log, rebuilds each match turn by turn and stores a plain record of who cast what and when. You can read that record yourself, or ask a model to coach you on it. I built the first version in a day, 7 September, in OpenCode. I run it from a button on my desktop bar.</p>
 
 <h2>How a log becomes a review</h2>
-<p>It finds Arena&rsquo;s log on Linux (I play through Steam, so under Proton or Wine), parses it and turns the raw events into matches, games, turns and actions, then stores them in SQLite. Importing is idempotent per match, so running it again never doubles anything.</p>
-<p>The first review I ran was a wall of &ldquo;20x Unknown(94173)&rdquo;, because Arena&rsquo;s log only has card IDs. Now they&rsquo;re turned into names from a local cache of Scryfall&rsquo;s data.</p>
-<p>Then code, not a model, builds a short brief, the key turns, both deck lists as far as they were seen, and a list of what can&rsquo;t be known from the log. The model only ever gets that brief, never the log. Follow-up questions keep the same brief and the conversation so far, and a review can cover one match or several.</p>
+<p>It finds Arena's log on Linux, under Proton or Wine since I play through Steam. It parses the log, turns the raw events into matches, games, turns and actions, and stores them in SQLite. Importing is idempotent per match, so running it again never doubles anything.</p>
+<p>The first review I ran was a wall of "20x Unknown(94173)", because Arena's log only has card IDs. Now the tool turns them into names using a local cache of Scryfall's data.</p>
+<p>Then code, not a model, builds a short brief. It holds the key turns, both deck lists as far as they were seen, and a list of what can't be known from the log. The model only ever gets that brief, never the log. Follow-up questions keep the same brief and the conversation so far. A review can cover one match or several.</p>
 
 <h2>Keeping the coach honest</h2>
-<p>The obvious problem with this sort of thing is a model confidently talking about cards it never saw, so a lot of the design is about stopping that.</p>
+<p>The obvious problem with this sort of thing is a model confidently talking about cards it never saw. A lot of the design is about stopping that.</p>
 <ul>
-  <li>Every point is labelled FACT, INFERENCE or UNCERTAIN, and has to cite a turn number.</li>
-  <li>The prompt forbids reasoning about cards that aren&rsquo;t in the brief, and the brief says plainly that the opponent&rsquo;s hand and draws are unknown.</li>
-  <li>The brief has a budget of about 3,000 tokens. Ordinary turns get dropped before key turns, and key turns never are.</li>
-  <li>Cards Arena doesn&rsquo;t name show up as unknown, and a match with no result in the log is stored as unknown rather than guessed.</li>
+  <li>The model has to label every point FACT, INFERENCE or UNCERTAIN and cite a turn number.</li>
+  <li>The prompt forbids reasoning about cards that aren't in the brief. The brief says plainly that the opponent's hand and draws are unknown.</li>
+  <li>The brief has a budget of about 3,000 tokens. The code drops ordinary turns to fit and never drops key turns.</li>
+  <li>Cards Arena doesn't name show up as unknown. If the log has no result for a match, the tool stores it as unknown instead of guessing.</li>
 </ul>
 
 <h2>Local first</h2>
-<p>Parsing, storage, the brief and the chat history all stay on your machine. The only thing that leaves is the brief, and only to the endpoint you point it at. That&rsquo;s any OpenAI-compatible API (I started on my OpenCode Zen key), which can be a model running locally. Every conversation stores a hash of its prompt, so you can check later exactly what was sent.</p>
+<p>Parsing, storage, the brief and the chat history all stay on your machine. Only the brief leaves, and only to the endpoint you point it at. That can be any OpenAI-compatible API, including a model running locally. I started on my OpenCode Zen key. Every conversation stores a hash of its prompt, so you can check later exactly what was sent.</p>
 
-<h2>What it doesn&rsquo;t do yet</h2>
+<h2>What it doesn't do yet</h2>
 <ul>
-  <li>It&rsquo;s built around Best-of-1 Standard ladder games, since that&rsquo;s what I was playing.</li>
-  <li>The quality of the coaching hasn&rsquo;t been measured, only the plumbing.</li>
+  <li>It's built around Best-of-1 Standard ladder games, since that's what I was playing.</li>
+  <li>I've tested the code but haven't measured the quality of the coaching.</li>
 </ul>
   </article>
 </div>

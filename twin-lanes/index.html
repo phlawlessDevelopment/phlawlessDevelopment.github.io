@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Twin Lanes: a two-column tactical card battler &ndash; Phlawless Development</title>
-<meta name="description" content="Twin Lanes is a card battler for Android made in Godot. Units fight in five lanes and step between a basic and a special column, and every card's numbers come out of an AI-versus-AI balance sim.">
+<title>Twin Lanes: a two-column tactical card battler | Phlawless Development</title>
+<meta name="description" content="Twin Lanes is a card battler for Android made in Godot. Units fight in five lanes and step between a basic and a special column, and an AI-versus-AI balance simulation sets every card's numbers.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Twin Lanes: a two-column tactical card battler &amp;ndash; Phlawless Development">
-<meta property="og:description" content="Twin Lanes is a card battler for Android made in Godot. Units fight in five lanes and step between a basic and a special column, and every card's numbers come out of an AI-versus-AI balance sim.">
+<meta property="og:title" content="Twin Lanes: a two-column tactical card battler | Phlawless Development">
+<meta property="og:description" content="Twin Lanes is a card battler for Android made in Godot. Units fight in five lanes and step between a basic and a special column, and an AI-versus-AI balance simulation sets every card's numbers.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/twin-lanes/board.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/twin-lanes/">
 <meta name="theme-color" content="#1d2021">
@@ -35,17 +35,17 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span>Twin Lanes</p>
   <h1>Twin Lanes</h1>
-  <p class="summary">A card battler for your phone where units take turns stepping out to fire their big attack.</p>
+  <p class="summary">A card battler for your phone where units take turns stepping out to use their big attack.</p>
   <ul class="stack" aria-label="Technologies"><li>Godot</li><li>GDScript</li><li>Android</li></ul>
 </header>
 
 <div class="hero hero-portraits">
   <figure class="mat">
-    <img src="/twin-lanes/menu.webp" width="720" height="1280" alt="The Twin Lanes title screen: a knight on horseback faces a blue crystal golem under the logo, with Adventure and Daily Seed marked coming soon, Single Match highlighted, and Deck Builder and How To Play buttons." loading="eager">
+    <img src="/twin-lanes/menu.webp" width="720" height="1280" alt="The Twin Lanes title screen. A knight on horseback faces a blue crystal golem under the logo, with Adventure and Daily Seed marked coming soon, Single Match highlighted, and Deck Builder and How To Play buttons." loading="eager">
     <figcaption>The title screen</figcaption>
   </figure>
   <figure class="mat">
-    <img src="/twin-lanes/board.webp" width="720" height="1280" alt="A match in round 4 with the enemy attacking: five lanes of pixel-art units, wolves and a blue knight on the player's side, orcs and an ogre on the enemy's, each with health and cooldown pips, and the player's health and mana along the bottom." loading="eager">
+    <img src="/twin-lanes/board.webp" width="720" height="1280" alt="A match in round 4 with the enemy attacking. Five lanes of pixel-art units face each other, with wolves and a blue knight on the player's side and orcs and an ogre on the enemy's. Each has health and cooldown pips, and the player's health and mana run along the bottom." loading="eager">
     <figcaption>Round 4, the enemy holds the attack</figcaption>
   </figure>
   <figure class="mat">
@@ -58,7 +58,7 @@
   <aside class="aside" aria-label="Project facts">
     <dl class="facts">
       <dt>Status</dt>
-      <dd>Prototype, Single Match is playable against the AI</dd>
+      <dd>Prototype. Single Match is playable against the AI.</dd>
       <dt>Platform</dt>
       <dd>Android, portrait, touch first</dd>
       <dt>Engine</dt>
@@ -66,38 +66,38 @@
       <dt>Cards</dt>
       <dd>138 designed across five factions, with art for four more</dd>
       <dt>Tools</dt>
-      <dd>A headless deck sim that plays the real engine AI against AI, and 31 test scripts</dd>
+      <dd>A headless deck simulation that plays the real engine AI against AI, and 31 test scripts</dd>
     </dl>
   </aside>
   <article class="prose">
-<p class="lede">I&rsquo;m a big fan of digital card games, and it feels like they all eventually die (the most recent one for me was Legends of Runeterra). Twin Lanes is my go at one, inspired mostly by Astral Heroes, Astral Masters and Spectromancer. It started on 25 October with a pile of about 800 fantasy sprite sheets, each with an idle, a basic attack and a special attack, and the main mechanic is pretty much built around that.</p>
-<p>Each side has five lanes, and every lane has two columns. You drag a unit into the basic column, where it chips away with its basic attack. Every few attacks it steps out to the special column and fires something much bigger, then comes back to the front and starts again. Attacks hit every unit in the lane, front and back, and an empty lane means the hit goes to the player. Get the enemy&rsquo;s health to zero and you win.</p>
+<p class="lede">I'm a big fan of digital card games, and it feels like they all eventually die. The most recent one for me was Legends of Runeterra. Twin Lanes is my go at one, inspired mostly by Astral Heroes, Astral Masters and Spectromancer. It started on 25 October with a pile of about 800 fantasy sprite sheets, each with an idle, a basic attack and a special attack. The main mechanic is built around that.</p>
+<p>Each side has five lanes, and every lane has two columns. You drag a unit into the basic column, where it chips away with its basic attack. Every few attacks it steps out to the special column and uses something much bigger, then comes back to the front and starts again. Attacks hit every unit in the lane, front and back, and an attack down an empty lane hits the player. Get the enemy's health to zero and you win.</p>
 
 <h2>How a round works</h2>
-<p>The first version had plain turns, and I swapped that for something closer to Legends of Runeterra. One side holds the attack each round and it swaps every round. The two sides take turns playing one card or passing, two passes in a row ends the round, and only the attacker&rsquo;s units strike. That means the defender always gets to answer the attacker&rsquo;s last play.</p>
+<p>The first version had plain turns, and I swapped that for something closer to Legends of Runeterra. One side holds the attack each round, and it swaps every round. The two sides take turns playing one card or passing. Two passes in a row end the round, and only the attacker's units strike. That means the defender always gets to answer the attacker's last play.</p>
 
 <h2>Mana</h2>
-<p>The first mana system made it a lot less fun than I expected, so I went back to what Astral Heroes does, where you sacrifice a card each turn for mana. Mana starts at zero and nothing raises it on its own. Once a round you can sacrifice a card from your hand, either shuffle it back into the deck for one mana, or throw it away for mana equal to its cost. The gain is permanent, so the first few turns are all about which cards you&rsquo;re willing to give up.</p>
-<p>The first version of that let some decks get a load of mana really early, so I tried half the cost (rounded down), then went with the full cost capped at three. That&rsquo;s the number I&rsquo;m testing with for now. The point is to slow games down while still letting you pay a card from your hand for a bit of extra mana.</p>
+<p>The first mana system made the game a lot less fun than I expected, so I went back to what Astral Heroes does, where you sacrifice a card each turn for mana. Mana starts at zero and nothing raises it on its own. Once a round you can sacrifice a card from your hand. Shuffle it back into the deck for one mana, or throw it away for mana equal to its cost. The gain is permanent, so the first few turns are about which cards you're willing to give up.</p>
+<p>The first version of that let some decks get a load of mana very early. I tried half the cost, rounded down, then went with the full cost capped at three. That's the number I'm testing with for now. The point is to slow games down while still letting you pay a card from your hand for a bit of extra mana.</p>
 
 <h2>Cards</h2>
-<p>The first card I designed was the Ballista Operator. Its basic attack is &ldquo;reload&rdquo;, which does nothing, and its special fires the reloaded shot. It&rsquo;s a pretty novel card made almost entirely from mechanics we already had, and it became the example in the doc agents follow when they design new cards. Reload was basically the first keyword, then Stealth, Blast, Pierce, buffs, bounces and summons came after it.</p>
-<p>I wanted most cards to have writing on them, closer to Hearthstone than a list of stat lines, so only a handful per faction are plain stats. The engine has triggers for attacking, killing, getting hurt, an ally dying and you sacrificing, and every keyword has a glossary entry you can read by holding a card. Decks are capped at two factions.</p>
+<p>The first card I designed was the Ballista Operator. Its basic attack is "reload", which does nothing, and its special fires the reloaded shot. It's a novel card made almost entirely from mechanics we already had, and it became the example in the doc agents follow when they design new cards. Reload was the first keyword, near enough. Stealth, Blast, Pierce, buffs, bounces and summons came after it.</p>
+<p>I wanted most cards to have writing on them, closer to Hearthstone than a list of stat lines, so only a handful per faction are plain stats. The engine has triggers for attacking, killing, getting hurt, an ally dying and you sacrificing. Hold a card to read the glossary entry for each of its keywords. Decks are capped at two factions.</p>
 
 <h2>Balancing it</h2>
-<p>Every card&rsquo;s numbers come from a sim that plays the real engine, AI against AI, hundreds of games per test. A few things it turned up:</p>
+<p>Every card's numbers come from a simulation that plays the real engine, AI against AI, for hundreds of games per test. A few things it turned up:</p>
 <ul>
-  <li>A card&rsquo;s strength is its health times its damage per round. Adding to either one plays out the same in proportion, so they multiply. The first formula added them, and that over-paid the walls and the glass cannons.</li>
-  <li>The cost curve is steep. You only draw one card a turn, so cards are scarcer than mana, and a bigger card is just a better card once you can pay for it. A card 10% under par loses about three games in four.</li>
-  <li>Every new card gets a swap test. Three copies go into a plain deck in place of a card of the same cost, and it plays the original deck. Fifty percent means it&rsquo;s fair for its cost.</li>
-  <li>The rule changes got measured too. When the sacrifice economy and the attack rounds came in, the sim re-ran a round-robin of 23 decks, and aggro fell from about 45% to under 25%. That&rsquo;s the sim saying so, not me guessing.</li>
+  <li>A card's strength is its health times its damage per round. Raising either one by the same proportion has the same effect, so they multiply. The first formula added them, and that over-paid the walls and the glass cannons.</li>
+  <li>The cost curve is steep. You only draw one card a turn, so cards are scarcer than mana, and a bigger card is a better card once you can pay for it. A card 10% under par loses about three games in four.</li>
+  <li>Every new card gets a swap test. Three copies replace a card of the same cost in a plain deck, and that deck plays the original. Winning 50% means the card is fair for its cost.</li>
+  <li>I measured the rule changes too. When the sacrifice economy and the attack rounds came in, the simulation re-ran a round-robin of 23 decks, and aggro fell from about 45% to under 25%. That's the simulation's number, not my guess.</li>
 </ul>
 
-<h2>What it doesn&rsquo;t do yet</h2>
+<h2>What it doesn't do yet</h2>
 <ul>
   <li>Only Single Match is playable. Adventure and Daily Seed are on the menu as coming soon.</li>
   <li>Four of the nine factions have art but no designed cards yet.</li>
-  <li>There&rsquo;s no public build.</li>
+  <li>There's no public build.</li>
 </ul>
   </article>
 </div>

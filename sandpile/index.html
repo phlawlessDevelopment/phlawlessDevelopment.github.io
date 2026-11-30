@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sandpile: sandbending racers on a sand sea &ndash; Phlawless Development</title>
+<title>Sandpile: sandbending racers on a sand sea | Phlawless Development</title>
 <meta name="description" content="Sandpile is an anti-grav racer on a sea of loose sand you reshape as you ride. Bend up ramps, walls and blasts, and play with friends over your local network, right in the browser.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Sandpile: sandbending racers on a sand sea &ndash; Phlawless Development">
+<meta property="og:title" content="Sandpile: sandbending racers on a sand sea | Phlawless Development">
 <meta property="og:description" content="An anti-grav racer on a sea of loose sand you reshape as you ride. LAN multiplayer, joinable from the browser.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/sandpile/sand-sea.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/sandpile/">
@@ -35,7 +35,7 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span>Sandpile</p>
   <h1>Sandpile</h1>
-  <p class="summary">An anti-grav racer on a sea of loose sand that you reshape as you ride, with LAN multiplayer you can join from the browser.</p>
+  <p class="summary">An anti-grav racer on a sea of loose sand that you reshape as you ride. You can join its LAN multiplayer from the browser.</p>
   <ul class="stack" aria-label="Technologies"><li>Godot</li><li>LAN multiplayer</li><li>Browser</li></ul>
   <div class="actions">
     <a class="btn" href="/sandpile/play/">Play in your browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -62,18 +62,18 @@
     </dl>
   </aside>
   <article class="prose">
-<p class="lede">The whole map is a heightfield of loose sand on a hex grid that slumps at its angle of repose. Your craft blows a bowl under itself, cuts a trench at speed and throws up wake berms. You&rsquo;re also a sandbender: tap jump to heave a ramp up ahead, hold it to surge on a wave, blast a hump of sand along the ground at a rival, or bend up a wall to stop theirs.</p>
+<p class="lede">The whole map is a heightfield of loose sand on a hex grid that slumps at its angle of repose. Your craft blows a bowl under itself, cuts a trench at speed and throws up wake berms. You're also a sandbender. Tap jump to heave a ramp up ahead, or hold it to surge on a wave. You can also blast a hump of sand along the ground at a rival, or bend up a wall to stop theirs.</p>
 
 <div class="notice" id="play">
   <h3>Play it in your browser</h3>
-  <p>It opens on a join screen. Press <strong>Play solo</strong> to ride against AI rivals, or join a friend&rsquo;s game on your network. It&rsquo;s about a 40&nbsp;MB download and needs a desktop browser with a keyboard or gamepad.</p>
+  <p>It opens on a join screen. Press <strong>Play solo</strong> to ride against AI rivals, or join a friend's game on your network. It's about a 40&nbsp;MB download and needs a desktop browser with a keyboard or gamepad.</p>
   <p class="cta"><a class="button" href="/sandpile/play/">Play Sandpile &rarr;</a></p>
 </div>
 
 <h2 id="join">Playing together</h2>
-<p>One person hosts from the desktop game: open the menu with Esc (or Start) and pick <strong>Host LAN game</strong>. The menu shows the address to share. Everyone else on the same network opens the play page, types their name and the host&rsquo;s IP, and presses Join. A link like <code>/sandpile/play/?host=192.168.1.20</code> fills the address in for you.</p>
-<p>The first time a browser joins a given host there&rsquo;s one extra step. This page is HTTPS, so it can only open a secure connection, and the host uses a certificate it made itself. Press <strong>Trust host</strong>, and in the tab that opens choose Advanced, then Proceed. That tab then shows an error page, which is fine. Close it and press Join. The host needs port 8910 open on its firewall.</p>
-<p>The host runs everything: the sand, the AI rivals and every player&rsquo;s craft. Browsers just send their controls and draw what the host sends back, which is each craft&rsquo;s state and the patches of sand that changed, thirty times a second.</p>
+<p>One person hosts from the desktop game. Open the menu with Esc (or Start) and pick <strong>Host LAN game</strong>. The menu shows the address to share. Everyone else on the same network opens the play page, types their name and the host's IP, and presses Join. A link like <code>/sandpile/play/?host=192.168.1.20</code> fills the address in for you.</p>
+<p>The first time a browser joins a given host there's one extra step. This page is HTTPS, so it can only open a secure connection, and the host uses a certificate it made itself. Press <strong>Trust host</strong>. In the tab that opens, choose Advanced, then Proceed. That tab then shows an error page, which is fine. Close it and press Join. The host needs port 8910 open on its firewall.</p>
+<p>The host runs the sand, the AI rivals and every player's craft. Browsers just send their controls and draw what the host sends back. Thirty times a second, the host sends each craft's state and the patches of sand that changed.</p>
 
 <h2>Controls</h2>
 <dl class="facts">
