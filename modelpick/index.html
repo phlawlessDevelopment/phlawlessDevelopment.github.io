@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>modelpick: which AI model should I use for this? &ndash; Phlawless Development</title>
+<title>modelpick: which AI model should I use for this? | Phlawless Development</title>
 <meta name="description" content="modelpick is a desktop panel for Omarchy that collects benchmarks, prices and recent discussion for current AI models, then has Claude write a one-line take on each, aimed at how you work. Written in Go.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="modelpick: which AI model should I use for this? &amp;ndash; Phlawless Development">
+<meta property="og:title" content="modelpick: which AI model should I use for this? | Phlawless Development">
 <meta property="og:description" content="modelpick is a desktop panel for Omarchy that collects benchmarks, prices and recent discussion for current AI models, then has Claude write a one-line take on each, aimed at how you work. Written in Go.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/modelpick/list.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/modelpick/">
@@ -35,16 +35,16 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span>modelpick</p>
   <h1>modelpick</h1>
-  <p class="summary">A desktop panel that tells you which AI model to use, written for how you work.</p>
+  <p class="summary">A desktop panel that tells you which AI model to use, based on how you work.</p>
   <ul class="stack" aria-label="Technologies"><li>Go</li><li>Bubble Tea</li><li>Omarchy</li><li>Claude</li></ul>
 </header>
 
 <figure class="mat hero">
-  <img src="/modelpick/list.webp" width="1616" height="1051" alt="The modelpick panel: Anthropic and OpenAI models listed with their prices per million tokens, a role like Daily driver, Heavy lifting or Superseded, and a one-line take on each." loading="eager">
+  <img src="/modelpick/list.webp" width="1616" height="1051" alt="The modelpick panel, listing Anthropic and OpenAI models with their prices per million tokens, a role like Daily driver, Heavy lifting or Superseded, and a one-line take on each." loading="eager">
 </figure>
 <div class="shots">
   <figure class="mat shot">
-    <img src="/modelpick/detail.webp" width="1616" height="1051" alt="modelpick&rsquo;s details for Claude Sonnet 5.5: advice written for me, what to use it for and what to avoid it for, its benchmark rank, and a summary of what people are saying with links to the Hacker News threads." loading="lazy">
+    <img src="/modelpick/detail.webp" width="1616" height="1051" alt="modelpick's details for Claude Sonnet 5.5, with advice written for me, what to use it for and what to avoid it for, its benchmark rank, and a summary of what people are saying with links to the Hacker News threads." loading="lazy">
     <figcaption>One model up close</figcaption>
   </figure>
 </div>
@@ -65,24 +65,24 @@
     </dl>
   </aside>
   <article class="prose">
-<p class="lede">There are a lot of models and they change every few weeks. modelpick pulls in benchmark results, prices and what people are saying, then asks Claude to write one line on each model for <em>me</em>, what I&rsquo;d use it for and when I&rsquo;d reach for something else.</p>
-<p>I installed it on 13 October, at the end of a day where Claude Code had run almost entirely on Opus 5.5 (about $47 at list price), which is pretty much the problem it&rsquo;s for. When I last looked, it had Haiku 5.5 down as &ldquo;Fast &amp; cheap&rdquo;, Sonnet 5.5 as the &ldquo;Daily driver&rdquo; and Opus 5.5 as &ldquo;Heavy lifting&rdquo;, only for when the cheaper tier stalls. It lives in my desktop bar, click the icon and the panel opens in a floating terminal, hover over it and you get the current picks.</p>
+<p class="lede">There are a lot of models and they change every few weeks. modelpick pulls in benchmark results, prices and what people are saying. Then it asks Claude to write one line on each model for <em>me</em>, saying what I'd use it for and when I'd reach for something else.</p>
+<p>I installed it on 13 October, at the end of a day where Claude Code had run almost entirely on Opus 5.5, about $47 at list price. That's the problem it's for. When I last looked, it had Haiku 5.5 down as "Fast &amp; cheap", Sonnet 5.5 as the "Daily driver" and Opus 5.5 as "Heavy lifting", only for when the cheaper tier stalls. It lives in my desktop bar. Click the icon and the panel opens in a floating terminal. Hover over it and you get the current picks.</p>
 
 <h2>What a refresh does</h2>
-<p>Each source (OpenRouter, Anthropic, Artificial Analysis, LMArena, SWE-bench, Aider, Hacker News and Reddit) returns signals, a benchmark score, a discussion post, or just &ldquo;this model exists&rdquo;. The benchmarks are free, so they&rsquo;re fetched for every model.</p>
-<p>The annoying part is that every source spells model names its own way (<code>claude-sonnet-4-5-20250929</code>, &ldquo;Claude 4.5 Sonnet&rdquo;, <code>anthropic/claude-sonnet-4.5</code>), so a matcher reconciles them, and you can pin an alias in the config when it gets one wrong.</p>
-<p>Then there&rsquo;s one Claude call per model, in parallel. Each call also sees a short table of every model, so the takes compare them with each other rather than in a vacuum. A profile file says how I work (my plan, my limits, what I use Claude Code for) and goes into every prompt, which is what makes the takes about me rather than about some average user.</p>
+<p>The sources are OpenRouter, Anthropic, Artificial Analysis, LMArena, SWE-bench, Aider, Hacker News and Reddit. Each returns signals, such as a benchmark score, a discussion post, or just "this model exists". The benchmarks are free, so modelpick fetches them for every model.</p>
+<p>The annoying part is that every source spells model names its own way (<code>claude-sonnet-4-5-20250929</code>, "Claude 4.5 Sonnet", <code>anthropic/claude-sonnet-4.5</code>). A matcher reconciles them, and you can pin an alias in the config when it gets one wrong.</p>
+<p>Then there's one Claude call per model, in parallel. Each call also sees a short table of every model, so each take compares its model with the others. Every prompt includes a profile file that says how I work, covering my plan, my limits and what I use Claude Code for. That's what makes the takes about me instead of some average user.</p>
 
 <h2>Keeping it cheap</h2>
 <ul>
-  <li>Only a refresh costs anything, and only when you press it. Opening the panel just reads a file.</li>
-  <li>Takes are only written for the providers you&rsquo;re showing (Anthropic by default), and superseded models keep their old take without a new call.</li>
+  <li>Only a refresh costs anything, and it only runs when you press it. Opening the panel just reads a file.</li>
+  <li>It only writes takes for the providers you're showing (Anthropic by default), and superseded models keep their old take without a new call.</li>
   <li>The panel shows what each refresh cost, and asks first if one would write takes for more than 15 models.</li>
   <li>It can run through <code>claude -p</code> instead of the API, so it counts against a plan rather than a bill.</li>
 </ul>
 
 <h2>Adding a source</h2>
-<p>A source is one Go file that implements a four-method interface and registers itself. It hands back signals and doesn&rsquo;t care how the rest of the app uses them. The tests run a whole refresh against fakes of every source and of the Claude API.</p>
+<p>A source is one Go file that implements a four-method interface and registers itself. It returns signals and doesn't care how the rest of the app uses them. The tests run a whole refresh against fakes of every source and of the Claude API.</p>
   </article>
 </div>
 </main>

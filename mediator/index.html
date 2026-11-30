@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mediator: group chat with an AI that calms things down &ndash; Phlawless Development</title>
-<meta name="description" content="Mediator is a group chat with an AI that keeps quiet until people start getting nasty with each other. Why I made it, how it decides when to step in, and what&#x27;s not done yet.">
+<title>Mediator: group chat with an AI that calms things down | Phlawless Development</title>
+<meta name="description" content="Mediator is a group chat with an AI that keeps quiet until people start getting nasty with each other. Read why I made it, how it decides when to step in, and what's not done yet.">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Mediator: group chat with an AI that calms things down &amp;ndash; Phlawless Development">
-<meta property="og:description" content="Mediator is a group chat with an AI that keeps quiet until people start getting nasty with each other. Why I made it, how it decides when to step in, and what&#x27;s not done yet.">
+<meta property="og:title" content="Mediator: group chat with an AI that calms things down | Phlawless Development">
+<meta property="og:description" content="Mediator is a group chat with an AI that keeps quiet until people start getting nasty with each other. Read why I made it, how it decides when to step in, and what's not done yet.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/mediator/conversation-dark.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/mediator/">
 <meta name="theme-color" content="#1d2021">
@@ -48,7 +48,7 @@
 </header>
 
 <figure class="mat hero">
-  <img src="/mediator/conversation-dark.webp" width="1280" height="800" alt="Mediator in its dark theme: a private conversation called Project planning between three members, with the conversation list on the left and the message box below." loading="eager">
+  <img src="/mediator/conversation-dark.webp" width="1280" height="800" alt="Mediator in its dark theme, showing a private conversation called Project planning between three members, with the conversation list on the left and the message box below." loading="eager">
 </figure>
 <div class="shots">
   <figure class="mat shot">
@@ -65,62 +65,62 @@
   <aside class="aside" aria-label="Project facts">
     <dl class="facts">
   <dt>Status</dt>
-  <dd>Live demo since 2 November 2026, on Oracle Cloud&rsquo;s free tier. It&rsquo;s a preview I&rsquo;m testing with, not a finished product, and it&rsquo;s behind a password at the moment.</dd>
+  <dd>Live demo since 2 November 2026, on Oracle Cloud's free tier. It's a preview I'm testing with, not a finished product, and it's behind a password at the moment.</dd>
   <dt>Backend</dt>
   <dd>Java 25, Spring Boot 4.1, Spring Security, WebSocket / STOMP, Spring Data, Flyway, SQLite</dd>
   <dt>Frontend</dt>
   <dd>Plain JavaScript modules, no framework, no build step</dd>
   <dt>AI</dt>
-  <dd>TypeSafe Jev for scoring, OpenAI for replies (there&rsquo;s an Anthropic adapter too)</dd>
+  <dd>TypeSafe Jev for scoring, OpenAI for replies (there's an Anthropic adapter too)</dd>
   <dt>Hosting</dt>
-  <dd>Oracle Cloud Always Free Arm instance (London), Docker Compose, Caddy, Let&rsquo;s Encrypt</dd>
+  <dd>Oracle Cloud Always Free Arm instance (London), Docker Compose, Caddy, Let's Encrypt</dd>
   <dt>Tests</dt>
-  <dd>134 backend, 16 frontend. Every model call is mocked, so running them costs nothing.</dd>
+  <dd>134 backend, 16 frontend. The tests mock every model call, so running them costs nothing.</dd>
 </dl>
   </aside>
   <article class="prose">
 <p class="meta">Write-up &middot; Last updated 16 November 2026</p>
-<p class="lede">I&rsquo;ve wanted to make this for a while. Back in 2024 I had a go at a &ldquo;mediator&rdquo; chatbot in Laravel, using Google&rsquo;s moderation API to decide when it should speak up, and I generated a load of fake arguments between two made-up people (Alyce and Billy) to test it. This is the second attempt, and this time it&rsquo;s actually running somewhere you can use it.</p>
-<p>The idea is pretty simple. It&rsquo;s a normal chat app, rooms, invites, history, messages coming in live, with one extra participant. The mediator reads along, and when someone gets out of line (a personal attack, contempt, passive aggression, putting motives in someone else&rsquo;s mouth etc.) it posts one calm message, then backs off for a while. I wanted it to act like a real mediator or couples counsellor would, so it sticks to what people actually said, suggests one practical next step and asks one question at most. It&rsquo;s always labelled as <strong>Mediator &middot; AI facilitator</strong>, it&rsquo;s not pretending to be a person.</p>
+<p class="lede">I've wanted to make this for a while. Back in 2024 I had a go at a "mediator" chatbot in Laravel, using Google's moderation API to decide when it should speak up. I generated a load of fake arguments between two made-up people, Alyce and Billy, to test it. This is the second attempt, and this time it's running somewhere you can use it.</p>
+<p>The idea is simple. It's a normal chat app with rooms, invites, history and live messages, plus one extra participant. The mediator reads along. When someone gets out of line, for example with a personal attack, contempt, passive aggression or putting motives in someone else's mouth, it posts one calm message and then backs off for a while. I wanted it to act like a real mediator or couples counsellor would. It sticks to what people said, suggests one practical next step and asks one question at most. Its label is always <strong>Mediator &middot; AI facilitator</strong>, so it's not pretending to be a person.</p>
 
 <div class="notice" id="try-it">
   <h3>Before you try the demo</h3>
   <ul>
-    <li>It&rsquo;s behind a password at the moment, so <a href="mailto:phlawless.games@gmail.com">email me</a> if you want a go.</li>
-    <li>Use a throwaway username and a password you don&rsquo;t use anywhere else (12 characters or more).</li>
-    <li>Don&rsquo;t post anything private. Messages are stored unencrypted, there&rsquo;s no password reset or account deletion in the app yet, and I&rsquo;m not promising to keep anything.</li>
-    <li>While a room is calm, each message, the sender&rsquo;s username and a few earlier messages get sent to TypeSafe to be scored. If a room gets flagged, the message that set it off and up to 12 earlier ones go to OpenAI to write the reply.</li>
-    <li>The AI calls run on a fixed allowance. Once that&rsquo;s used up, chat still works but the mediator goes quiet.</li>
-    <li>To see it do its thing, make a room and post something heated. One account is enough, but it works off thresholds, so mild stuff won&rsquo;t set it off.</li>
+    <li>It's behind a password at the moment, so <a href="mailto:phlawless.games@gmail.com">email me</a> if you want a go.</li>
+    <li>Use a throwaway username and a password you don't use anywhere else (12 characters or more).</li>
+    <li>Don't post anything private. Messages are stored unencrypted, there's no password reset or account deletion in the app yet, and I'm not promising to keep anything.</li>
+    <li>While a room is calm, each message, the sender's username and a few earlier messages go to TypeSafe for scoring. If a room gets flagged, the message that set it off and up to 12 earlier ones go to OpenAI to write the reply.</li>
+    <li>The AI calls run on a fixed allowance. Once that's used up, chat still works but the mediator goes quiet.</li>
+    <li>To see it work, make a room and post something heated. One account is enough. It works off thresholds, so mild stuff won't set it off.</li>
   </ul>
   <p class="cta"><a class="button" href="https://phlawless-games.duckdns.org/" rel="noopener" target="_blank">Open the live demo <span aria-hidden="true">&nearr;</span><span class="sr-only">(opens in a new tab)</span></a></p>
 </div>
 
 <h2>How it decides when to step in</h2>
-<p>Getting a model to write a calm reply is honestly the easy part. The hard part is everything around it, making sure it only steps in once, never pays for the same reply twice, can&rsquo;t burn through my API budget, and stops sending you messages the moment you leave a room.</p>
-<p>When you send a message it gets saved first, and the checking happens afterwards, so sending a message never waits on an AI call. The message (plus a few earlier ones for context) goes to TypeSafe&rsquo;s Jev, which scores seven separate signals, personal attack, contempt, passive aggression, dismissiveness, motive attribution, inflammatory wording and retaliation, plus an overall hostility score.</p>
-<p>Jev only scores, it doesn&rsquo;t decide anything. Our own code takes those scores and puts the room into one of four states, clear, borderline, trigger or unavailable. Two borderline messages close together (within the last six) also count as a trigger, since people are often snippy before they&rsquo;re outright rude. If Jev is down the room just counts as unavailable and chat carries on like nothing happened.</p>
-<p>On a trigger, the room flips from calm to &ldquo;mediating&rdquo; in a single database update, and only whoever actually made that change gets to ask for a reply. So if two people kick off at the same time you still get exactly one intervention, not two. The reply is written by OpenAI (there&rsquo;s an Anthropic adapter too), outside of any database transaction so the rest of the chat stays responsive, and the model has no tools and can&rsquo;t see any other rooms. Once the reply is posted the room goes into a cooldown, and the mediator&rsquo;s own messages never get scored, so it can&rsquo;t set itself off.</p>
+<p>Getting a model to write a calm reply is the easy part. The hard part is everything around it. The app has to step in only once, never pay for the same reply twice, never blow through my API budget, and stop sending you messages the moment you leave a room.</p>
+<p>When you send a message, the server saves it first and checks it afterwards, so sending never waits on an AI call. The message and a few earlier ones for context go to TypeSafe's Jev. Jev scores seven signals, which are personal attack, contempt, passive aggression, dismissiveness, motive attribution, inflammatory wording and retaliation, plus an overall hostility score.</p>
+<p>Jev only scores. Our own code takes those scores and puts the room into one of four states, clear, borderline, trigger or unavailable. Two borderline messages within the last six also count as a trigger, since people are often snippy before they're outright rude. If Jev is down, the room counts as unavailable and chat carries on as normal.</p>
+<p>On a trigger, a single database update flips the room from calm to "mediating", and only the request that made that change can ask for a reply. So if two people kick off at the same time you still get exactly one intervention. OpenAI writes the reply (there's an Anthropic adapter too) outside any database transaction, so the rest of the chat stays responsive. The model has no tools and can't see any other rooms. Once the reply is posted the room goes into a cooldown. The mediator's own messages never get scored, so it can't set itself off.</p>
 
 <h2>The decisions I care about</h2>
-<p><strong>I&rsquo;d rather miss a reply than pay for one twice.</strong> If the server dies halfway through, anything nobody had picked up yet gets retried, but a request that was already being worked on is left to expire rather than generated again. Anything older than 60 seconds just expires into the cooldown.</p>
-<p><strong>The spending cap lives in the database.</strong> Every external call reserves from a saved allowance before it goes anywhere (by default 100 classifications and 20 replies per provider), failed calls still count, and the counters survive a restart. When it runs out, chat still works and the mediator goes quiet. It&rsquo;s a cap on requests, not on money, so it&rsquo;s not perfect, but it means a bug can&rsquo;t run up a bill while I&rsquo;m asleep.</p>
-<p><strong>Permissions get checked where the data actually goes.</strong> That&rsquo;s the API, every WebSocket subscribe and send, and again on delivery. The release audit caught the first version still delivering messages to someone who&rsquo;d left the room, which is exactly the kind of thing you&rsquo;d never notice clicking around yourself. There&rsquo;s now an end-to-end test for it over a real connection.</p>
-<p><strong>SQLite, one writer, on purpose.</strong> This is a small thing running on a free box, I don&rsquo;t need PostgreSQL and a message broker for it. Keeping the model calls out of transactions is what lets a single connection handle a live chat fine. If it ever needed to scale out, that&rsquo;s when it&rsquo;d change.</p>
+<p><strong>I'd rather miss a reply than pay for one twice.</strong> If the server dies halfway through, it retries anything nobody had picked up yet. It leaves a request that was already in progress to expire instead of generating it again. Anything older than 60 seconds expires into the cooldown.</p>
+<p><strong>The spending cap lives in the database.</strong> Every external call reserves from a saved allowance before it goes anywhere. The default is 100 classifications and 20 replies per provider. Failed calls still count, and the counters survive a restart. When the allowance runs out, chat still works and the mediator goes quiet. It caps requests, not money, so it's not perfect, but it means a bug can't run up a bill while I'm asleep.</p>
+<p><strong>The app checks permissions where the data goes.</strong> It checks them in the API, on every WebSocket subscribe and send, and again on delivery. The release audit caught the first version still delivering messages to someone who'd left the room, which you'd never notice clicking around yourself. There's now an end-to-end test for it over a real connection.</p>
+<p><strong>SQLite, one writer, on purpose.</strong> This is a small app running on a free box, and it doesn't need PostgreSQL and a message broker. Keeping the model calls out of transactions lets a single connection handle a live chat fine. If it ever needed to scale out, I'd change it then.</p>
 
 <h2>A bug that only showed up on the real server</h2>
-<p>All the tests were green, but the container had never actually been run anywhere real. On the Oracle box it crash-looped on startup. Docker mounts <code>tmpfs</code> with <code>noexec</code> by default, and the SQLite driver unpacks a native library at startup that needs to be executable. The fix was a wee dedicated <code>tmpfs</code> that allows execution, only used by the driver, so <code>/tmp</code> stays locked down. Pretty good reminder that &ldquo;the tests pass&rdquo; and &ldquo;it runs&rdquo; are two different things.</p>
+<p>All the tests passed, but I had never run the container anywhere real. On the Oracle box it crash-looped on startup. Docker mounts <code>tmpfs</code> with <code>noexec</code> by default, and the SQLite driver unpacks a native library at startup that needs to be executable. The fix was a wee dedicated <code>tmpfs</code> that allows execution and that only the driver uses, so <code>/tmp</code> stays locked down. "The tests pass" and "it runs" are two different things.</p>
 
 <h2>Security and hosting</h2>
-<p>Server-side sessions, BCrypt passwords, CSRF protection (including on the WebSocket connect), a content security policy, size limits and rate limits per IP and per user. The container runs as a non-root user on a read-only filesystem, and only the Caddy proxy is reachable from the internet. The official Caddy image had nine fixable high / critical findings in Trivy, so the proxy gets rebuilt on patched libraries and that one scans clean.</p>
-<p>Backups run nightly, get integrity-checked, encrypted and uploaded to private storage. The server can add backups but can&rsquo;t read or delete them, so if someone got into the box they couldn&rsquo;t wipe its history, and the decryption key isn&rsquo;t on it. I&rsquo;ve tested a restore into a separate copy.</p>
+<p>The app has server-side sessions, BCrypt passwords, CSRF protection (including on the WebSocket connect), a content security policy, size limits, and rate limits per IP and per user. The container runs as a non-root user on a read-only filesystem, and only the Caddy proxy is reachable from the internet. Trivy found nine fixable high or critical findings in the official Caddy image, so I rebuild the proxy on patched libraries, and that one scans clean.</p>
+<p>Backups run nightly. The server integrity-checks them, encrypts them and uploads them to private storage. It can add backups but can't read or delete them, so someone who got into the box couldn't wipe the backup history. The decryption key isn't on the box. I've tested a restore into a separate copy.</p>
 
 <h2>Tests</h2>
-<p>134 backend tests and 16 frontend ones (on Node&rsquo;s built-in test runner, no dependencies). Every model call is mocked in the suite, so running the tests costs nothing. On top of that there&rsquo;s a script of about twenty checks against the live server, and a real run where the mediator&rsquo;s message reached the other people in the room in two to three seconds.</p>
+<p>There are 134 backend tests and 16 frontend ones, which use Node's built-in test runner with no dependencies. The suite mocks every model call, so running the tests costs nothing. A script also runs about twenty checks against the live server. In a real run, the mediator's message reached the other people in the room in two to three seconds.</p>
 
-<h2>What it doesn&rsquo;t do yet</h2>
-<p>The replies aren&rsquo;t properly measured. What I&rsquo;ve verified is the plumbing, the replies I&rsquo;ve seen read as neutral and specific, but that&rsquo;s me eyeballing them, not a real measurement. There&rsquo;s a labelled set of expected outcomes in the repo that isn&rsquo;t wired into the tests yet, and that&rsquo;s next.</p>
-<p>It&rsquo;s also not a finished product. Messages are stored unencrypted, and there&rsquo;s no password reset, email verification, account deletion or moderation tools yet.</p>
+<h2>What it doesn't do yet</h2>
+<p>I haven't measured the quality of the replies. I've verified that the system around them works. The replies I've seen read as neutral and specific, but that's me eyeballing them. The repo has a labelled set of expected outcomes that the tests don't use yet, and wiring it in is next.</p>
+<p>It's also not a finished product. Messages are stored unencrypted, and there's no password reset, email verification, account deletion or moderation tools yet.</p>
   </article>
 </div>
 </main>
