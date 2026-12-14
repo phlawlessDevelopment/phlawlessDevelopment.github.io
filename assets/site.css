@@ -902,6 +902,10 @@ a.mat:hover { border-color: var(--orange); }
 .donate-card h3 { margin: 0 0 0.45rem; color: var(--fg0); font-size: 1.12rem; }
 .donate-card p { margin: 0.45rem 0 0; color: var(--soft); }
 .donate-card .cta { margin-top: 1rem; }
+#donate-button-container { display: inline-flex; align-items: center; }
+#donate-button { display: inline-flex; align-items: center; }
+#donate-button img { display: block; cursor: pointer; }
+.donate-card #donate-button-container { margin-top: 1rem; }
 .prose a.btn-paypal { color: var(--bg0-h); text-decoration: none; }
 .prose a.btn-secondary { color: var(--fg1); text-decoration: none; }
 

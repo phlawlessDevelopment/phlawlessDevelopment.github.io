@@ -7,7 +7,7 @@
 <meta name="description" content="Games by Louis Hopkins (Phlawless Games). Play Don't Dance, Combo Rooms, Caretaker, Maj-Die, Hand-Gods (Crownwake) and Autet right in your browser, plus Phlawless Autochess on Android.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Phlawless Games | Play in browser &amp; download">
-<meta property="og:description" content="Play six indie Godot games right in your browser, check out Phlawless Autochess on Android, or support development on PayPal.me.">
+<meta property="og:description" content="Play six indie Godot games right in your browser, check out Phlawless Autochess on Android, or support development via PayPal.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/dont-dance/character-select.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/">
 <meta name="theme-color" content="#1d2021">
@@ -28,8 +28,7 @@
   <nav class="rail-nav" aria-label="Site">
     <a href="/" aria-current="page">Games</a>
     <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub</a>
-    <!-- TODO: replace with your real PayPal.me link -->
-    <a class="donate-nav" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate</a>
+    <a class="donate-nav" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate</a>
   </nav>
   <p class="rail-foot">Browser / Desktop / Android</p>
 </header>
@@ -45,8 +44,22 @@
     <p><strong>Enjoying the games?</strong> Everything here is made independently and free to play.</p>
     <p class="donate-sub">If you'd like to support development, you can drop a tip via PayPal.</p>
   </div>
-  <!-- TODO: replace with your real PayPal.me link -->
-  <a class="btn-paypal" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate on PayPal.me <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  <div id="donate-button-container">
+  <div id="donate-button"></div>
+  <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+  <script>
+  PayPal.Donation.Button({
+  env:'production',
+  hosted_button_id:'8VN64XL3H6NAS',
+  image: {
+  src:'https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif',
+  alt:'Donate with PayPal button',
+  title:'PayPal - The safer, easier way to pay online!',
+  }
+  }).render('#donate-button');
+  </script>
+  <noscript><a class="btn-paypal" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a></noscript>
+  </div>
 </section>
 
 <div class="toolbar">
@@ -195,8 +208,7 @@
 <footer class="statusline">
   <span class="statusline-links">
     <span>~/games</span>
-    <!-- TODO: replace with your real PayPal.me link -->
-    <a href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">paypal.me/phlawlessgames</a>
+    <a href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a>
   </span>
   <span><b data-count>7</b>games</span>
 </footer>
