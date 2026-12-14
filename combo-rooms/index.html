@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Combo Rooms | Phlawless Games</title>
-<meta name="description" content="Combo Rooms is a fast room-to-room Godot action game with timed dash attacks, dash throws and two-gamepad support. Play it right in your browser.">
+<meta name="description" content="Combo Rooms is THPS Graffiti as a rooftop brawler in Godot. Land the highest combo in a room to claim it in your colour before the 3:00 clock runs out. Play solo or 2P split-screen in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Combo Rooms | Phlawless Games">
-<meta property="og:description" content="Combo Rooms is a fast room-to-room Godot action game with timed dash attacks, dash throws and two-gamepad support. Play it right in your browser.">
+<meta property="og:description" content="THPS Graffiti as a rooftop brawler. Land the highest combo in a room to claim it in your colour. Play solo or 2P split-screen in your browser.">
+<meta property="og:image" content="https://phlawlessdevelopment.github.io/combo-rooms/action.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/combo-rooms/">
 <meta name="theme-color" content="#1d2021">
 <link rel="icon" href="/icon.png">
@@ -35,8 +36,8 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Games</a><span class="sep" aria-hidden="true">/</span>Combo Rooms</p>
   <h1>Combo Rooms</h1>
-  <p class="summary">Fast room-to-room action with timed dash attacks, dash throws and two-gamepad support right in the browser.</p>
-  <ul class="stack" aria-label="Platforms and tags"><li>Browser</li><li>Desktop</li><li>Two-gamepad</li><li>Godot</li></ul>
+  <p class="summary">THPS Graffiti as a rooftop brawler. Land the best combo in a room to turn it your colour, solo or 2P split-screen.</p>
+  <ul class="stack" aria-label="Platforms and tags"><li>Browser</li><li>Desktop</li><li>1P / 2P split-screen</li><li>Godot</li></ul>
   <div class="actions">
     <a class="btn" href="/graph/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
     <a class="btn-secondary" href="#downloads">Downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -48,13 +49,19 @@
   </nav>
 </header>
 
-<!-- Replace with a screenshot <figure class="mat hero"><img src="/combo-rooms/cover.webp" ...></figure> once ready -->
-<div class="mat hero">
-  <div class="hero-placeholder">
-    <p class="kicker">PLAYABLE NOW IN BROWSER</p>
-    <p class="big">Combo Rooms</p>
-    <p class="note">WebAssembly build hosted live at <code>/graph/</code> with keyboard and two-gamepad support.</p>
-  </div>
+<figure class="mat hero">
+  <img src="/combo-rooms/action.webp" width="1280" height="720" alt="Combo Rooms gameplay on a rooftop building floor. A brawler builds a 780 x 3 combo against three bouncers with the minimap in the bottom right." loading="eager">
+  <figcaption>Chaining a combo across a generated rooftop block</figcaption>
+</figure>
+<div class="shots">
+  <figure class="mat shot">
+    <img src="/combo-rooms/title.webp" width="1280" height="720" alt="Combo Rooms title screen showing five Voronoi-cut rooftop buildings and 1P and 2P buttons." loading="lazy">
+    <figcaption>Every match rolls five new buildings and thirteen rooms</figcaption>
+  </figure>
+  <figure class="mat shot">
+    <img src="/combo-rooms/gameplay.webp" width="1280" height="720" alt="Mid-match combat inside a rooftop room with the score clock at top and controls bar along the bottom." loading="lazy">
+    <figcaption>Beat the score on the floor to steal the room</figcaption>
+  </figure>
 </div>
 
 <div class="writeup">
@@ -62,18 +69,20 @@
     <dl class="facts">
       <dt>Status</dt>
       <dd>Playable in browser now</dd>
+      <dt>Genre</dt>
+      <dd>Rooftop brawler, territory control</dd>
+      <dt>Players</dt>
+      <dd>1P vs bot, or 2P local split-screen</dd>
       <dt>Platforms</dt>
       <dd>Browser (live now) &amp; Desktop (Windows / Linux)</dd>
       <dt>Controls</dt>
       <dd>Keyboard or up to two gamepads</dd>
-      <dt>Engine</dt>
-      <dd>Godot 4, WebAssembly</dd>
     </dl>
   </aside>
   <article class="prose">
 <div class="downloads-panel" id="downloads">
   <h3>Play &amp; download</h3>
-  <p>Jump straight into Combo Rooms in a desktop browser — includes timed dash attacks, dash throws and browser two-gamepad support. Desktop builds will be linked below once packaged.</p>
+  <p>Play Combo Rooms right now in a desktop browser — includes timed dash attacks, dash throws and two-gamepad support. Desktop builds will be linked below once packaged.</p>
   <div class="download-links">
     <a class="btn" href="/graph/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
     <!-- TODO: replace spans with <a class="btn-secondary" href="..."> when desktop builds are published -->
@@ -82,10 +91,23 @@
   </div>
 </div>
 
-<p class="lede">Combo Rooms is an action game focused on chaining movement, timed dash attacks and dash throws across compact combat rooms. Launch it straight from the browser on desktop, solo or with two gamepads plugged in.</p>
+<p class="lede">Every match rolls a brand-new block of five Voronoi-cut rooftop buildings split into thirteen rooms and joined by walkways. Land the best combo in a room to claim it in your colour; hold the most rooms after 3:00 to win.</p>
 
-<h2>Playing in the browser</h2>
-<p>The browser build runs as single-threaded WebAssembly directly on this site with no account or installation needed. Plug in one or two gamepads (or use your keyboard) and launch from the button above.</p>
+<h2>How combos work</h2>
+<ul>
+  <li>A combo scores <strong>points &times; number of different moves</strong>. Repeats are worth less and buy less time, so mixing strikes, throws and furniture slams pays off.</li>
+  <li>Your combo banks when the timer bar runs out — get hit first and you lose the lot.</li>
+  <li>Leaving a room keeps your combo alive. When it lands, the full score goes to every room you passed through and steals each one whose score it beats.</li>
+  <li>Hitting your rival busts their combo. Claimed room scores slowly fade down to 40% over time.</li>
+</ul>
+
+<h2>Controls</h2>
+<dl class="facts">
+  <dt>Keyboard</dt>
+  <dd>WASD / arrows to move, J or F punch, K or G kick, L or H grab/throw, Space dash, Ctrl alt modifier (Uppercut / Spin Kick / Suplex), Shift heavy modifier (Hammerfist / Sweep / Piledriver), Esc quit.</dd>
+  <dt>Gamepad</dt>
+  <dd>Left stick or D-pad move, X punch, Y kick, B grab/throw, A dash, LB/RB alt modifier, LT/RT heavy modifier, Back quit. Press Punch or Kick right as you dash for a Running Punch or Flying Kick, or Grab for a Dash Throw.</dd>
+</dl>
 
 <div class="donate-card">
   <h3>Support Phlawless Games</h3>
