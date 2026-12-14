@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Caretaker: a janitor, a dark school and a torch | Phlawless Development</title>
-<meta name="description" content="Caretaker is a top-down Godot game. You're the night janitor, kids are trashing the school, and you've got a torch, ten minutes and a damage bill to keep down.">
+<title>Caretaker | Phlawless Games</title>
+<meta name="description" content="Caretaker is a top-down Godot stealth-chase game. You're the night janitor, kids are trashing the school, and you've got a torch, ten minutes and a damage bill to keep down.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Caretaker: a janitor, a dark school and a torch | Phlawless Development">
-<meta property="og:description" content="Caretaker is a top-down Godot game. You're the night janitor, kids are trashing the school, and you've got a torch, ten minutes and a damage bill to keep down.">
+<meta property="og:title" content="Caretaker | Phlawless Games">
+<meta property="og:description" content="Caretaker is a top-down Godot stealth-chase game. You're the night janitor, kids are trashing the school, and you've got a torch, ten minutes and a damage bill to keep down.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/caretaker/gameplay.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/caretaker/">
 <meta name="theme-color" content="#1d2021">
@@ -19,24 +19,33 @@
 <a class="skip" href="#content">Skip to content</a>
 <div class="shell">
 <header class="rail">
-  <a class="wordmark" href="/">Phlawless<br> Development</a>
+  <a class="wordmark" href="/">Phlawless<br> Games</a>
   <div class="who">
     <p class="name">Louis Hopkins</p>
-    <p class="tag">Software &amp; games.</p>
+    <p class="tag">Indie games.</p>
   </div>
   <nav class="rail-nav" aria-label="Site">
-    <a href="/" aria-current="true">Work</a>
-    <a href="/about/">About</a>
+    <a href="/" aria-current="true">Games</a>
     <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub</a>
+    <!-- TODO: replace with your real PayPal.me link -->
+    <a class="donate-nav" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate</a>
   </nav>
-  <p class="rail-foot">Web / Games / Systems</p>
+  <p class="rail-foot">Browser / Desktop / Android</p>
 </header>
 <main class="main" id="content">
 <header class="page-head project-head">
-  <p class="crumbs"><a href="/">Work</a><span class="sep" aria-hidden="true">/</span>Caretaker</p>
+  <p class="crumbs"><a href="/">Games</a><span class="sep" aria-hidden="true">/</span>Caretaker</p>
   <h1>Caretaker</h1>
   <p class="summary">You're the school janitor on a night shift, and the kids are trashing the place.</p>
-  <ul class="stack" aria-label="Technologies"><li>Godot</li><li>GDScript</li><li>2D lighting</li></ul>
+  <ul class="stack" aria-label="Platforms and tags"><li>Desktop</li><li>Browser soon</li><li>2D lighting</li><li>Godot</li></ul>
+  <div class="actions">
+    <a class="btn" href="#downloads">Play &amp; downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
+  </div>
+  <nav class="tabs" aria-label="Caretaker pages">
+    <a href="/caretaker/" aria-current="page">Overview</a>
+    <a href="/caretaker/privacy/">Privacy</a>
+    <a href="/caretaker/terms/">Terms</a>
+  </nav>
 </header>
 
 <figure class="mat hero">
@@ -50,31 +59,37 @@
 </div>
 
 <div class="writeup">
-  <aside class="aside" aria-label="Project facts">
+  <aside class="aside" aria-label="Game facts">
     <dl class="facts">
       <dt>Status</dt>
-      <dd>Prototype, played on desktop</dd>
+      <dd>In development — public builds coming soon</dd>
       <dt>Genre</dt>
       <dd>Top-down stealth chase, against the clock</dd>
-      <dt>Engine</dt>
-      <dd>Godot 4.7, GDScript, Compatibility renderer</dd>
+      <dt>Platforms</dt>
+      <dd>Desktop (Windows / Linux) &amp; Browser</dd>
       <dt>Controls</dt>
       <dd>WASD and mouse, or a gamepad</dd>
-      <dt>History</dt>
-      <dd>A remake of a 3D Unity game I made in 2020, now 2D top-down</dd>
     </dl>
   </aside>
   <article class="prose">
-<p class="lede">Back in 2020 I made a 3D game in Unity about a school caretaker chasing kids round a dark school with a torch. It's still sitting on an old GitHub account of mine. In November 2026 I started it again in Godot, in top-down 2D this time. I kept it small to begin with, using WASD, a torch, a dark school and kids that run away from you. It's hide and seek the wrong way round.</p>
-<p>The lights are off, groups of kids are sneaking in, and you've got a torch and ten minutes to fix everything they wreck. They run from you, so you can't just tidy up behind them. Hold the torch on one for a couple of seconds and you've identified them ("I knew that was you, Jimmy!"), and they go home for good. Fewer kids means less wrecking, so that's how you get ahead.</p>
+<div class="downloads-panel" id="downloads">
+  <h3>Play &amp; download</h3>
+  <p>Caretaker is currently in development. The browser player and desktop downloads will go live here once the first public build is ready.</p>
+  <div class="download-links">
+    <!-- TODO: swap to <a class="btn" href="/caretaker/play/">Play in browser &rarr;</a> and real release links when ready -->
+    <span class="btn-soon" aria-disabled="true">Web player (coming soon)</span>
+    <span class="btn-soon" aria-disabled="true">Windows (coming soon)</span>
+    <span class="btn-soon" aria-disabled="true">Linux (coming soon)</span>
+  </div>
+</div>
+
+<p class="lede">The lights are off, groups of kids are sneaking in, and you've got a torch and ten minutes to keep the damage bill down. It's hide and seek the wrong way round: hold the torch on a kid for a couple of seconds to identify them ("I knew that was you, Jimmy!") and send them home for good.</p>
 
 <h2>The shift</h2>
-<p>Three groups of two to four kids come in through the school's two entrances, and the PA tells you which one. The game rolls a leadership score and a lone-wolf score for every kid. Groups follow their bossiest member, and a kid who doesn't fancy the leader wanders off and starts a new group.</p>
-<p>Chairs, desks, lockers, bookcases, chalkboards and the teacher's chair all have a price. Smashing one goes on the damage bill, and fixing it takes half back. Any kid you haven't lit up for a while adds a pound a second to the bill just by being about. The bill is your score.</p>
-<p>Doors open by themselves and block the torch when they shut. If you open one on a room full of kids, they hear it and scatter. When a kid walks into a room the lights come on, which gives them away, and you can sneak over and flick the switch back off.</p>
+<p>Groups of kids slip in through the school's entrances while the PA calls out where they were spotted. Chairs, desks, lockers, bookcases, chalkboards and the teacher's chair all have a price. Smashing one adds to the damage bill, and fixing it takes half back. Any kid left unspotted keeps ticking the bill up every second — the final bill is your score.</p>
+<p>Doors block your torch beam when shut, and swinging one open on a room full of kids sends them scattering. When kids duck into a classroom the lights flip on, giving them away until you sneak over and flick the switch back off.</p>
 
 <h2>Four caretakers</h2>
-<p>Radar and Segway came first, then the Detective and the Assistant came over from the old Unity version.</p>
 <div class="table-scroll">
 <table>
   <thead>
@@ -89,13 +104,12 @@
 </table>
 </div>
 
-<h2>Bringing the old version across</h2>
-<p>Once the basics were working, I had an agent clone the 2020 repo and go back through its history, because the last commit made it look like loads of stuff had been deleted. It read the C#, scenes and prefabs and wrote up everything the old game had that this one didn't. I went through that list, cut kids physically kicking props about and a much bigger school with 14 classrooms in four named wings, and brought the rest in.</p>
-
-<h2>How it's built</h2>
-<p>The lighting uses real 2D shadows. Walls and furniture cast them from the torch and from the moonlight through the windows, so kids can hide behind desks and bleachers. I didn't want the school pitch black, so there's some global light too. A light tuner in the pause menu adjusts it all live, so I could mess about with the torch cone and the overall light level until it felt right.</p>
-<p>The kids flee using a safety map of the whole school. They avoid dead ends, sidestep the beam and duck round corners to break line of sight. They won't run past you, so you can corner them. It works on mouse or gamepad, whichever you touched last, and the on-screen hints switch to match.</p>
-<p>It's a prototype and there's no build to play yet.</p>
+<div class="donate-card">
+  <h3>Support Phlawless Games</h3>
+  <p>Want to help keep development rolling on Caretaker and the rest of the lineup? You can leave a tip on PayPal.</p>
+  <!-- TODO: replace with your real PayPal.me link -->
+  <p class="cta"><a class="btn-paypal" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate on PayPal.me <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+</div>
   </article>
 </div>
 </main>
