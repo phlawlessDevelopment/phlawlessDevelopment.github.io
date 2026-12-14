@@ -4,10 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maj-Die | Phlawless Games</title>
-<meta name="description" content="Maj-Die is an upcoming indie game by Phlawless Games for desktop and browser.">
+<meta name="description" content="Maj-Die is a four-seat tabletop dice-building game in Godot. Take dice from the tray or claim discards, lock your keepers, roll, and declare a winning hand before the table beats you. Play in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Maj-Die | Phlawless Games">
-<meta property="og:description" content="Maj-Die is an upcoming indie game by Phlawless Games for desktop and browser.">
+<meta property="og:description" content="A four-seat tabletop dice-building game for solo play vs AI or local play-and-pass. Play Maj-Die in your browser.">
+<meta property="og:image" content="https://phlawlessdevelopment.github.io/maj-die/gameplay.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/maj-die/">
 <meta name="theme-color" content="#1d2021">
 <link rel="icon" href="/icon.png">
@@ -26,8 +27,7 @@
   <nav class="rail-nav" aria-label="Site">
     <a href="/" aria-current="true">Games</a>
     <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub</a>
-    <!-- TODO: replace with your real PayPal.me link -->
-    <a class="donate-nav" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate</a>
+    <a class="donate-nav" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate</a>
   </nav>
   <p class="rail-foot">Browser / Desktop / Android</p>
 </header>
@@ -35,10 +35,11 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Games</a><span class="sep" aria-hidden="true">/</span>Maj-Die</p>
   <h1>Maj-Die</h1>
-  <p class="summary">An upcoming desktop and browser game from Phlawless Games.</p>
-  <ul class="stack" aria-label="Platforms and tags"><li>Desktop</li><li>Browser soon</li><li>Godot</li></ul>
+  <p class="summary">A four-seat tabletop dice-building game inspired by take-and-discard classics. Play solo against AI or local play-and-pass.</p>
+  <ul class="stack" aria-label="Platforms and tags"><li>Browser</li><li>Desktop</li><li>Tabletop / 3D</li><li>Godot</li></ul>
   <div class="actions">
-    <a class="btn" href="#downloads">Play &amp; downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="btn" href="/maj-die/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="btn-secondary" href="#downloads">Downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
   </div>
   <nav class="tabs" aria-label="Maj-Die pages">
     <a href="/maj-die/" aria-current="page">Overview</a>
@@ -47,45 +48,80 @@
   </nav>
 </header>
 
-<!-- Replace with a screenshot <figure class="mat hero"><img src="/maj-die/cover.webp" ...></figure> once ready -->
-<div class="mat hero">
-  <div class="hero-placeholder">
-    <p class="kicker">IN DEVELOPMENT</p>
-    <p class="big">Maj-Die</p>
-    <p class="note">Screenshots, web player and desktop builds will go live here once the first public build is ready.</p>
-  </div>
+<figure class="mat hero">
+  <img src="/maj-die/gameplay.webp" width="1280" height="720" alt="Maj-Die 3D walnut and brass tabletop with four elemental seats (Fire, Water, Earth, Air), glowing polyhedral dice, a central draw tray and the Take, Discard, Lock, Roll turn bar." loading="eager">
+  <figcaption>Four elemental seats around the walnut &amp; brass dice table</figcaption>
+</figure>
+<div class="shots">
+  <figure class="mat shot">
+    <img src="/maj-die/menu.webp" width="1280" height="720" alt="Maj-Die main menu over the dark felt table with Continue, New Game, Rules, Settings and Quit." loading="lazy">
+    <figcaption>Main menu with saved-match resume and rules reference</figcaption>
+  </figure>
 </div>
 
 <div class="writeup">
   <aside class="aside" aria-label="Game facts">
     <dl class="facts">
       <dt>Status</dt>
-      <dd>In development</dd>
+      <dd>Playable in browser now</dd>
+      <dt>Genre</dt>
+      <dd>Tabletop dice-builder</dd>
+      <dt>Players</dt>
+      <dd>1–4 seats (mix of Human play-and-pass and Easy / Medium / Hard AI)</dd>
       <dt>Platforms</dt>
-      <dd>Desktop (Windows / Linux) &amp; Browser</dd>
-      <dt>Legal</dt>
-      <dd><a class="text-link" href="/maj-die/privacy/">Privacy</a> &middot; <a class="text-link" href="/maj-die/terms/">Terms</a></dd>
+      <dd>Browser (live now) &amp; Desktop (Windows / Linux)</dd>
+      <dt>Controls</dt>
+      <dd>Mouse, keyboard, or gamepad</dd>
     </dl>
   </aside>
   <article class="prose">
 <div class="downloads-panel" id="downloads">
   <h3>Play &amp; download</h3>
-  <p>Maj-Die is in active development. The browser player and desktop download links will appear here as soon as the first public build ships.</p>
+  <p>Play Maj-Die right in your browser with full 3D dice physics and AI or local play-and-pass seats. Desktop builds will be linked below once packaged.</p>
   <div class="download-links">
-    <!-- TODO: swap to <a class="btn" href="/maj-die/play/">Play in browser &rarr;</a> and real release links when ready -->
-    <span class="btn-soon" aria-disabled="true">Web player (coming soon)</span>
+    <a class="btn" href="/maj-die/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <!-- TODO: replace spans with <a class="btn-secondary" href="..."> when desktop builds are published -->
     <span class="btn-soon" aria-disabled="true">Windows (coming soon)</span>
     <span class="btn-soon" aria-disabled="true">Linux (coming soon)</span>
   </div>
 </div>
 
-<p class="lede">Maj-Die is one of the current games in development at Phlawless Games. Check back here for screenshots, a playable browser build and desktop downloads.</p>
+<p class="lede">The four seats are Fire, Water, Earth and Air. Each turn you take one die from the tray or claim the previous player's discard, discard a die of your own, lock up to five keepers and roll the rest. Declare a win whenever you have any scoring hand to trigger the final lap.</p>
+
+<h2>How a round plays</h2>
+<ol class="flow">
+  <li><strong>Take</strong> the next visible die from the central tray, or claim the discard the previous player just dropped (keeping the face it shows).</li>
+  <li><strong>Discard</strong> one die from your hand into your pile.</li>
+  <li><strong>Lock</strong> up to 5 dice you want to keep as they are — or <strong>Declare</strong> immediately if your hand scores and you think nobody can top it.</li>
+  <li><strong>Roll</strong> the unlocked dice (at least 2 always roll). A declaration triggers the final lap: everyone else gets one last turn, and anyone who beats the leading score steals the lead and gives the rest of the table another shot.</li>
+</ol>
+<p>Every seat starts an 8-round match with 1,000 points. When a round is won, each other seat pays the winner the gap between the winning hand's score and their own — so even when someone else declares first, building a solid hand saves you points.</p>
+
+<h2>Controls</h2>
+<dl class="facts">
+  <dt>Mouse &amp; keyboard</dt>
+  <dd>Click the tray or ringed discard to take, click dice to discard or lock, press Space/Enter or swipe across the table to roll, Tab for the Sets list, Esc for Menu, F11 for fullscreen. Full keyboard and gamepad navigation also supported.</dd>
+</dl>
 
 <div class="donate-card">
   <h3>Support Phlawless Games</h3>
-  <p>Want to support development on Maj-Die and the rest of the games? You can drop a tip on PayPal.</p>
-  <!-- TODO: replace with your real PayPal.me link -->
-  <p class="cta"><a class="btn-paypal" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate on PayPal.me <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+  <p>Maj-Die is free to play. If you enjoyed a few rounds and want to support development, you can drop a tip on PayPal.</p>
+  <div id="donate-button-container">
+  <div id="donate-button"></div>
+  <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+  <script>
+  PayPal.Donation.Button({
+  env:'production',
+  hosted_button_id:'8VN64XL3H6NAS',
+  image: {
+  src:'https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif',
+  alt:'Donate with PayPal button',
+  title:'PayPal - The safer, easier way to pay online!',
+  }
+  }).render('#donate-button');
+  </script>
+  <noscript><a class="btn-paypal" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a></noscript>
+  </div>
 </div>
   </article>
 </div>

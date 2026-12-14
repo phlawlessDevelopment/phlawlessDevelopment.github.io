@@ -27,8 +27,7 @@
   <nav class="rail-nav" aria-label="Site">
     <a href="/" aria-current="true">Games</a>
     <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub</a>
-    <!-- TODO: replace with your real PayPal.me link -->
-    <a class="donate-nav" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate</a>
+    <a class="donate-nav" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate</a>
   </nav>
   <p class="rail-foot">Browser / Desktop / Android</p>
 </header>
@@ -55,8 +54,8 @@
     <figcaption>Home screen</figcaption>
   </figure>
   <figure class="mat">
-    <img src="/autochess/board.webp" width="720" height="1280" alt="Deployment on the grassy hex board against two slimes in round 2 of 30, with two units waiting on the bench." loading="eager">
-    <figcaption>Setting up for round 2 of 30</figcaption>
+    <img src="/autochess/board.webp" width="720" height="1280" alt="Live combat on the hex board in round 18 of 30 with nine allied units fighting an arena opponent, trait badges along the bottom and four units on the bench." loading="eager">
+    <figcaption>Live combat in round 18 of 30</figcaption>
   </figure>
   <figure class="mat">
     <img src="/autochess/roster.webp" width="720" height="1280" alt="The unit browser, with search, filters and a grid of pixel-art unit cards." loading="lazy">
@@ -105,8 +104,22 @@
 <div class="donate-card">
   <h3>Support Phlawless Games</h3>
   <p>If you're enjoying Phlawless Autochess and want to support future seasons and new games, you can drop a tip via PayPal.</p>
-  <!-- TODO: replace with your real PayPal.me link -->
-  <p class="cta"><a class="btn-paypal" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate on PayPal.me <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+  <div id="donate-button-container">
+  <div id="donate-button"></div>
+  <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+  <script>
+  PayPal.Donation.Button({
+  env:'production',
+  hosted_button_id:'8VN64XL3H6NAS',
+  image: {
+  src:'https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif',
+  alt:'Donate with PayPal button',
+  title:'PayPal - The safer, easier way to pay online!',
+  }
+  }).render('#donate-button');
+  </script>
+  <noscript><a class="btn-paypal" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a></noscript>
+  </div>
 </div>
   </article>
 </div>

@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Caretaker | Phlawless Games</title>
-<meta name="description" content="Caretaker is a top-down Godot stealth-chase game. You're the night janitor, kids are trashing the school, and you've got a torch, ten minutes and a damage bill to keep down.">
+<meta name="description" content="Caretaker is a top-down Godot stealth-chase game. You're the night janitor, kids are trashing the school, and you've got a torch, ten minutes and a damage bill to keep down. Play it in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Caretaker | Phlawless Games">
-<meta property="og:description" content="Caretaker is a top-down Godot stealth-chase game. You're the night janitor, kids are trashing the school, and you've got a torch, ten minutes and a damage bill to keep down.">
+<meta property="og:description" content="You're the night janitor, kids are trashing the school, and you've got a torch and ten minutes. Play Caretaker in your browser.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/caretaker/gameplay.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/caretaker/">
 <meta name="theme-color" content="#1d2021">
@@ -27,8 +27,7 @@
   <nav class="rail-nav" aria-label="Site">
     <a href="/" aria-current="true">Games</a>
     <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub</a>
-    <!-- TODO: replace with your real PayPal.me link -->
-    <a class="donate-nav" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate</a>
+    <a class="donate-nav" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate</a>
   </nav>
   <p class="rail-foot">Browser / Desktop / Android</p>
 </header>
@@ -37,9 +36,10 @@
   <p class="crumbs"><a href="/">Games</a><span class="sep" aria-hidden="true">/</span>Caretaker</p>
   <h1>Caretaker</h1>
   <p class="summary">You're the school janitor on a night shift, and the kids are trashing the place.</p>
-  <ul class="stack" aria-label="Platforms and tags"><li>Desktop</li><li>Browser soon</li><li>2D lighting</li><li>Godot</li></ul>
+  <ul class="stack" aria-label="Platforms and tags"><li>Browser</li><li>Desktop</li><li>2D lighting</li><li>Godot</li></ul>
   <div class="actions">
-    <a class="btn" href="#downloads">Play &amp; downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="btn" href="/caretaker/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="btn-secondary" href="#downloads">Downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
   </div>
   <nav class="tabs" aria-label="Caretaker pages">
     <a href="/caretaker/" aria-current="page">Overview</a>
@@ -49,11 +49,11 @@
 </header>
 
 <figure class="mat hero">
-  <img src="/caretaker/gameplay.webp" width="1280" height="720" alt="Caretaker gameplay. The janitor shines his torch in a dark classroom next to a smashed locker, while the PA announces kids sneaking in through the south entrance. A green radar minimap sits top right and a list of rooms with props left to fix sits top left." loading="eager">
+  <img src="/caretaker/gameplay.webp" width="1280" height="720" alt="Caretaker gameplay. The janitor shines his torch in a dark classroom next to a smashed locker, with a green radar minimap top right and the room-by-room damage list top left." loading="eager">
 </figure>
 <div class="shots">
   <figure class="mat shot">
-    <img src="/caretaker/night-shift.webp" width="1280" height="720" alt="Character select titled Who's on the night shift?, with four caretakers. Radar has a handheld scanner, Segway rides one, Detective has a magnifying glass and Assistant has a CCTV monitor." loading="lazy">
+    <img src="/caretaker/night-shift.webp" width="1280" height="720" alt="Character select lineup titled Who's on the night shift?, with Radar lit under a spotlight next to silhouetted Segway, Detective and Assistant caretakers on a height chart." loading="lazy">
     <figcaption>Four caretakers, four powers</figcaption>
   </figure>
 </div>
@@ -62,11 +62,11 @@
   <aside class="aside" aria-label="Game facts">
     <dl class="facts">
       <dt>Status</dt>
-      <dd>In development — public builds coming soon</dd>
+      <dd>Playable in browser now</dd>
       <dt>Genre</dt>
       <dd>Top-down stealth chase, against the clock</dd>
       <dt>Platforms</dt>
-      <dd>Desktop (Windows / Linux) &amp; Browser</dd>
+      <dd>Browser (live now) &amp; Desktop (Windows / Linux)</dd>
       <dt>Controls</dt>
       <dd>WASD and mouse, or a gamepad</dd>
     </dl>
@@ -74,10 +74,10 @@
   <article class="prose">
 <div class="downloads-panel" id="downloads">
   <h3>Play &amp; download</h3>
-  <p>Caretaker is currently in development. The browser player and desktop downloads will go live here once the first public build is ready.</p>
+  <p>Play Caretaker directly in your desktop browser right now with keyboard &amp; mouse or gamepad. Desktop builds will be linked below once packaged.</p>
   <div class="download-links">
-    <!-- TODO: swap to <a class="btn" href="/caretaker/play/">Play in browser &rarr;</a> and real release links when ready -->
-    <span class="btn-soon" aria-disabled="true">Web player (coming soon)</span>
+    <a class="btn" href="/caretaker/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
+    <!-- TODO: replace spans with <a class="btn-secondary" href="..."> when desktop builds are published -->
     <span class="btn-soon" aria-disabled="true">Windows (coming soon)</span>
     <span class="btn-soon" aria-disabled="true">Linux (coming soon)</span>
   </div>
@@ -104,11 +104,31 @@
 </table>
 </div>
 
+<h2>Controls</h2>
+<dl class="facts">
+  <dt>Keyboard &amp; mouse</dt>
+  <dd>WASD to move, mouse to aim the torch, hold E or click to fix props, Shift for your caretaker power, Q light switch, R restart, C change character, Esc menu.</dd>
+</dl>
+
 <div class="donate-card">
   <h3>Support Phlawless Games</h3>
-  <p>Want to help keep development rolling on Caretaker and the rest of the lineup? You can leave a tip on PayPal.</p>
-  <!-- TODO: replace with your real PayPal.me link -->
-  <p class="cta"><a class="btn-paypal" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate on PayPal.me <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+  <p>Caretaker is free to play. Want to help keep development rolling? You can leave a tip on PayPal.</p>
+  <div id="donate-button-container">
+  <div id="donate-button"></div>
+  <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+  <script>
+  PayPal.Donation.Button({
+  env:'production',
+  hosted_button_id:'8VN64XL3H6NAS',
+  image: {
+  src:'https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif',
+  alt:'Donate with PayPal button',
+  title:'PayPal - The safer, easier way to pay online!',
+  }
+  }).render('#donate-button');
+  </script>
+  <noscript><a class="btn-paypal" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a></noscript>
+  </div>
 </div>
   </article>
 </div>
