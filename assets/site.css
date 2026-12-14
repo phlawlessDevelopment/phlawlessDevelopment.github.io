@@ -238,6 +238,20 @@ a { color: inherit; }
   height: 3px;
   background: var(--orange);
 }
+.rail-nav a.donate-nav {
+  align-self: center;
+  padding: 0.2rem 0.7rem;
+  border: 2px solid var(--yellow);
+  border-radius: 2px;
+  color: var(--yellow);
+  font-weight: 700;
+  line-height: 1.35;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.rail-nav a.donate-nav:hover {
+  background: var(--yellow);
+  color: var(--bg0-h);
+}
 
 .rail-foot { display: none; }
 
@@ -320,6 +334,58 @@ a { color: inherit; }
   transition: background-color 0.15s ease;
 }
 .btn:hover, .button:hover { background: var(--amber-hi); }
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 0.95rem;
+  border: 2px solid var(--bg4);
+  border-radius: 2px;
+  background: var(--bg0);
+  color: var(--fg1);
+  font-family: var(--mono);
+  font-weight: 700;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+.btn-secondary:hover {
+  border-color: var(--orange);
+  color: var(--fg0);
+  background: var(--bg1);
+}
+
+.btn-paypal {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.5rem 1.05rem;
+  border-radius: 2px;
+  background: var(--yellow);
+  color: var(--bg0-h);
+  font-family: var(--mono);
+  font-weight: 800;
+  text-decoration: none;
+  line-height: 1.3;
+  transition: background-color 0.15s ease;
+}
+.btn-paypal:hover { background: #ffd15c; color: var(--bg0-h); }
+
+.btn-soon {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 2px dashed var(--bg3);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.92rem;
+  line-height: 1.3;
+  cursor: default;
+}
 
 .text-link {
   display: inline-flex;
@@ -805,3 +871,192 @@ a.mat:hover { border-color: var(--orange); }
 }
 
 .page-head + .prose { margin-top: 2.25rem; }
+
+/* ------------------------------------------- Showcase: Donate & Downloads */
+
+.donate-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.9rem 1.5rem;
+  margin: 1rem 0 1.25rem;
+  padding: 0.95rem 1.2rem;
+  background: var(--pane);
+  border: 2px solid var(--bg2);
+  border-left: 4px solid var(--yellow);
+  border-radius: 2px;
+}
+.donate-banner p { margin: 0; color: var(--fg1); font-size: 1rem; line-height: 1.45; }
+.donate-banner strong { color: var(--fg0); }
+.donate-banner .donate-sub { color: var(--muted); font-size: 0.92rem; margin-top: 0.15rem; }
+
+.donate-card {
+  margin: 2rem 0 0;
+  padding: 1.15rem 1.35rem;
+  background: var(--mat);
+  border: 1px solid var(--mat-edge);
+  border-left: 3px solid var(--yellow);
+  border-radius: var(--radius);
+}
+.donate-card h3 { margin: 0 0 0.45rem; color: var(--fg0); font-size: 1.12rem; }
+.donate-card p { margin: 0.45rem 0 0; color: var(--soft); }
+.donate-card .cta { margin-top: 1rem; }
+.prose a.btn-paypal { color: var(--bg0-h); text-decoration: none; }
+.prose a.btn-secondary { color: var(--fg1); text-decoration: none; }
+
+.downloads-panel {
+  margin: 1.6rem 0;
+  padding: 1.2rem 1.35rem;
+  background: var(--mat);
+  border: 2px solid var(--mat-edge);
+  border-left: 3px solid var(--orange);
+  border-radius: var(--radius);
+}
+.downloads-panel h2,
+.downloads-panel h3 {
+  margin: 0 0 0.45rem;
+  padding: 0;
+  border: 0;
+  color: var(--fg0);
+  font-size: 1.15rem;
+}
+.downloads-panel p { margin: 0.4rem 0 0; color: var(--soft); }
+.download-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 0.9rem;
+  margin-top: 1rem;
+}
+
+/* Placeholder art for games without screenshots yet */
+.thumb.placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.1rem 1.15rem;
+  text-decoration: none;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(254, 128, 25, 0.14), transparent 55%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(235, 219, 178, 0.03) 0px,
+      rgba(235, 219, 178, 0.03) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(235, 219, 178, 0.03) 0px,
+      rgba(235, 219, 178, 0.03) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    var(--bg0-h);
+}
+.thumb.placeholder.accent-aqua {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(142, 192, 124, 0.18), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    var(--bg0-h);
+}
+.thumb.placeholder.accent-yellow {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(250, 189, 47, 0.16), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    var(--bg0-h);
+}
+.thumb.placeholder.accent-purple {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(211, 134, 155, 0.18), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    var(--bg0-h);
+}
+.thumb.placeholder.accent-blue {
+  background:
+    radial-gradient(circle at 85% 20%, rgba(131, 165, 152, 0.18), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 22px),
+    var(--bg0-h);
+}
+.thumb-art-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+.thumb-badge {
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--bg3);
+  border-radius: 2px;
+  color: var(--fg2);
+  background: rgba(40, 40, 40, 0.8);
+}
+.thumb-art-title {
+  font-family: var(--mono);
+  font-size: clamp(1.5rem, 2.4vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--fg0);
+  line-height: 1.1;
+}
+.thumb-art-sub {
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  color: var(--fg4);
+}
+
+.hero-placeholder {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 15rem;
+  padding: 2rem clamp(1.25rem, 3vw, 2.5rem);
+  background:
+    radial-gradient(circle at 85% 25%, rgba(254, 128, 25, 0.14), transparent 55%),
+    repeating-linear-gradient(0deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 24px),
+    repeating-linear-gradient(90deg, rgba(235, 219, 178, 0.03) 0 1px, transparent 1px 24px),
+    var(--bg0-h);
+  border: 1px solid var(--bg2);
+}
+.hero-placeholder .kicker {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: 0.88rem;
+  color: var(--aqua);
+}
+.hero-placeholder .big {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(1.8rem, 3.6vw, 2.8rem);
+  font-weight: 800;
+  color: var(--fg0);
+  line-height: 1.1;
+}
+.hero-placeholder .note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.98rem;
+  max-width: 38rem;
+}
+
+.kind.playable { color: var(--green); }
+.kind.android { color: var(--purple); }
+.kind.desktop { color: var(--aqua); }
+
+.statusline a { color: var(--yellow); text-decoration: none; }
+.statusline a:hover { text-decoration: underline; }
+.statusline-links { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; }
+
+@media (max-width: 34rem) {
+  .rail-nav { gap: 1rem; align-items: center; }
+  .rail-nav a.donate-nav { padding: 0.15rem 0.55rem; font-size: 0.92rem; }
+  .donate-banner { padding: 0.85rem 1rem; }
+}
