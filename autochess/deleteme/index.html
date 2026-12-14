@@ -34,7 +34,7 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Games</a><span class="sep" aria-hidden="true">/</span><a href="/autochess/">Phlawless Autochess</a><span class="sep" aria-hidden="true">/</span>Delete my data</p>
   <h1>Delete my data</h1>
-  <p class="meta">Phlawless Autochess (<code>com.phlawless.phac</code>) &middot; Last updated 25 October 2026</p>
+  <p class="meta">Phlawless Autochess (<code>com.phlawless.phac</code>) &middot; Last updated 14 December 2026</p>
   <nav class="tabs" aria-label="Phlawless Autochess pages">
     <a href="/autochess/">Overview</a>
     <a href="/autochess/privacy/">Privacy</a>
@@ -44,20 +44,10 @@
 </header>
 
 <article class="prose">
-<p class="lede">You can delete your Phlawless Autochess account in the game, or ask us to by email. Either way it removes everything we hold that is tied to your Google account.</p>
+<p class="lede">Phlawless Autochess has no accounts, so from version 0.5.0 there is nothing on our server to delete. If you signed in with Google on version 0.4.0 or older, we may still hold a record from then. You can ask us to delete it.</p>
 
 <div class="card">
-  <h3>Option 1: in the game (instant)</h3>
-  <ol>
-    <li>Open Phlawless Autochess and tap <strong>STORE</strong> on the home screen.</li>
-    <li>If you are not signed in, sign in with the same Google account you used before.</li>
-    <li>Tap <strong>DELETE ACCOUNT</strong>, then <strong>TAP AGAIN TO DELETE</strong> to confirm.</li>
-  </ol>
-  <p>The account and its purchase records are removed from our server straight away. If you have already uninstalled the game, install it again, sign in and follow the same steps.</p>
-</div>
-
-<div class="card">
-  <h3>Option 2: by email</h3>
+  <h3>Ask by email</h3>
   <p>Send a deletion request to <a href="mailto:phlawless.games@gmail.com">phlawless.games@gmail.com</a>. The button below opens a ready-made message.</p>
   <p><a class="button" href="mailto:phlawless.games@gmail.com?subject=Delete%20my%20Phlawless%20Autochess%20data&amp;body=Please%20delete%20my%20Phlawless%20Autochess%20account%20data.%0A%0AGoogle%20Play%20order%20number%20(starts%20with%20GPA.)%3A%20%0A">Email a deletion request</a></p>
   <p>We do not store your email address or name, so we find your record by your <strong>Google Play order number</strong> (it starts with <code>GPA.</code>). You will find it in the receipt email Google sent when you bought the ad-free version, or in the Play Store under <em>Profile, Payments &amp; subscriptions, Budget &amp; history</em>. We will not ask for a password.</p>
@@ -70,7 +60,7 @@
   <thead><tr><th>Data</th><th>What happens</th></tr></thead>
   <tbody>
     <tr>
-      <td>Your account on our server (a keyed hash of your Google account ID and the creation time) and your purchase records (Google Play order ID, product, time)</td>
+      <td>Records from version 0.4.0 and older: an account (a keyed hash of your Google account ID and the creation time) and any purchase (Google Play order ID, product, time)</td>
       <td><strong>Deleted</strong>, together.</td>
     </tr>
     <tr>
@@ -91,10 +81,9 @@
 
 <h2>Things worth knowing</h2>
 <ul>
-  <li><strong>Your ad-free purchase.</strong> Deleting your account removes our record of it. Google Play still has the purchase, so you may be able to sign in again later and restore it. We cannot promise that after a deletion, so only delete if you are sure.</li>
-  <li><strong>Signed in but never bought anything?</strong> Then all we hold is an anonymous hash and a date. Neither points to you, so we cannot match an email request to them. Use Option 1 instead.</li>
-  <li><strong>Signing out is not deleting.</strong> SIGN OUT only forgets the sign-in on your phone. The account stays on our server until you delete it.</li>
-  <li><strong>Removing the app's Google access.</strong> You can also disconnect the game in your Google Account under <em>Security, Your connections to third-party apps &amp; services</em>. This does not delete our record, so use one of the options above too.</li>
+  <li><strong>Signed in but never bought anything?</strong> Then all we hold is an anonymous hash and a date. Neither points to you, so we cannot match an email request to them. They will go when we delete all the old records.</li>
+  <li><strong>Deleting from inside an older version no longer works.</strong> Our server no longer accepts sign-in, so use email.</li>
+  <li><strong>Removing the app's Google access.</strong> You can disconnect the game in your Google Account under <em>Security, Your connections to third-party apps &amp; services</em>.</li>
 </ul>
 
 <p>More detail on what we collect is in the <a href="/autochess/privacy/">Privacy policy</a>.</p>
