@@ -27,8 +27,7 @@
   <nav class="rail-nav" aria-label="Site">
     <a href="/" aria-current="true">Games</a>
     <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub</a>
-    <!-- TODO: replace with your real PayPal.me link -->
-    <a class="donate-nav" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate</a>
+    <a class="donate-nav" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate</a>
   </nav>
   <p class="rail-foot">Browser / Desktop / Android</p>
 </header>
@@ -112,8 +111,22 @@
 <div class="donate-card">
   <h3>Support Phlawless Games</h3>
   <p>Combo Rooms is free to play. If you enjoyed it and want to support future updates and new games, you can drop a tip on PayPal.</p>
-  <!-- TODO: replace with your real PayPal.me link -->
-  <p class="cta"><a class="btn-paypal" href="https://paypal.me/phlawlessgames" rel="noopener" target="_blank">Donate on PayPal.me <span class="arrow" aria-hidden="true">&rarr;</span></a></p>
+  <div id="donate-button-container">
+  <div id="donate-button"></div>
+  <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
+  <script>
+  PayPal.Donation.Button({
+  env:'production',
+  hosted_button_id:'8VN64XL3H6NAS',
+  image: {
+  src:'https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif',
+  alt:'Donate with PayPal button',
+  title:'PayPal - The safer, easier way to pay online!',
+  }
+  }).render('#donate-button');
+  </script>
+  <noscript><a class="btn-paypal" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a></noscript>
+  </div>
 </div>
   </article>
 </div>
