@@ -459,23 +459,6 @@ a.mat:hover { border-color: var(--orange); }
   border-bottom: 2px solid var(--rule);
 }
 
-.filters { display: flex; flex-wrap: wrap; gap: 1.1rem; }
-.filters[hidden] { display: none; }
-
-.filter {
-  padding: 0.1rem 0.8rem;
-  border: 2px solid var(--bg4);
-  border-radius: 2px;
-  background: transparent;
-  color: var(--fg1);
-  font: 400 1rem/1.5 var(--mono);
-  cursor: pointer;
-  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
-}
-.filter:hover { color: var(--fg0); border-color: var(--fg4); }
-.filter[aria-pressed="true"] { color: var(--bg0-h); background: var(--orange); border-color: var(--orange); font-weight: 700; }
-.filter .n { margin-left: 0.6rem; }
-
 .count { margin: 0; color: var(--fg1); font-family: var(--mono); font-size: 1.1rem; }
 .count b { color: var(--orange); font-weight: 700; margin-right: 0.35rem; }
 
@@ -1063,4 +1046,112 @@ a.mat:hover { border-color: var(--orange); }
   .rail-nav { gap: 1rem; align-items: center; }
   .rail-nav a.donate-nav { padding: 0.15rem 0.55rem; font-size: 0.92rem; }
   .donate-banner { padding: 0.85rem 1rem; }
+}
+
+/* --------------------------------------------------- Home: tag filter */
+
+.tag-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 0.9rem; }
+.tag-filter[hidden] { display: none; }
+
+.tag-menu { position: relative; }
+.tag-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.1rem 0.8rem;
+  border: 2px solid var(--bg4);
+  border-radius: 2px;
+  color: var(--fg1);
+  font: 400 1rem/1.5 var(--mono);
+  cursor: pointer;
+  list-style: none;
+  user-select: none;
+}
+.tag-menu summary::-webkit-details-marker { display: none; }
+.tag-menu summary::after { content: "\25BE"; color: var(--fg4); }
+.tag-menu[open] summary::after { content: "\25B4"; }
+.tag-menu summary:hover,
+.tag-menu[open] summary { color: var(--fg0); border-color: var(--fg4); }
+.tag-menu summary .n {
+  padding: 0 0.4rem;
+  background: var(--orange);
+  color: var(--bg0-h);
+  font-weight: 700;
+  border-radius: 2px;
+}
+
+.tag-panel {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.4rem);
+  left: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(10.5rem, 1fr));
+  gap: 0.9rem 1.4rem;
+  width: max-content;
+  max-width: calc(100vw - 2 * var(--gutter));
+  padding: 0.9rem 1rem;
+  background: var(--bg0);
+  border: 2px solid var(--fg4);
+  border-radius: 2px;
+  box-shadow: 0 0.6rem 1.6rem rgba(0, 0, 0, 0.45);
+}
+.tag-panel fieldset { margin: 0; padding: 0; border: 0; min-width: 0; }
+.tag-panel legend {
+  padding: 0;
+  margin-bottom: 0.35rem;
+  color: var(--fg4);
+  font: 700 0.8rem/1.4 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.tag-panel label {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.15rem 0;
+  color: var(--fg1);
+  font: 400 0.95rem/1.5 var(--mono);
+  cursor: pointer;
+}
+.tag-panel label:hover { color: var(--fg0); }
+.tag-panel input { accent-color: var(--orange); width: 1rem; height: 1rem; margin: 0; }
+.tag-panel label .n { margin-left: auto; padding-left: 0.8rem; color: var(--fg4); }
+.tag-panel label:has(input:checked) { color: var(--orange); }
+.tag-panel label:has(input:disabled) { color: var(--bg4); cursor: default; }
+.tag-panel label:has(input:disabled) .n { color: var(--bg3); }
+
+.active-tags { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0; padding: 0; }
+
+.clear-tags {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--fg4);
+  font: 400 0.95rem/1.5 var(--mono);
+  text-decoration: underline;
+  cursor: pointer;
+}
+.clear-tags:hover { color: var(--orange); }
+
+/* Card chips become toggles once the filter script runs. */
+.stack li:has(> .tag) { padding: 0; border: 0; }
+.tag {
+  padding: 0 0.55rem;
+  border: 2px solid var(--bg4);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--fg1);
+  font: 400 0.88rem/1.5 var(--mono);
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.tag:hover { color: var(--fg0); border-color: var(--fg4); }
+.tag[aria-pressed="true"] { color: var(--bg0-h); background: var(--orange); border-color: var(--orange); font-weight: 700; }
+
+.no-match { margin: 1rem 0; color: var(--fg3); font-family: var(--mono); }
+.no-match[hidden] { display: none; }
+
+@media (max-width: 34rem) {
+  .tag-panel { grid-template-columns: minmax(0, 1fr); width: calc(100vw - 2 * var(--gutter)); }
 }
