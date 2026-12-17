@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hand Gods | Phlawless Games</title>
-<meta name="description" content="Hand Gods is a 3D hex-island tactics and earth &amp; wind magic deckbuilder in Godot. Raise terrain, trigger height-6 cascades and lead your Azure army to capture the rival Crimson keep. Play in your browser.">
+<meta name="description" content="Hand Gods is a small hex tactics game in Godot. Lead a squad of animals and play god cards that raise, sink and shove the ground they stand on. Play in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Hand Gods | Phlawless Games">
-<meta property="og:description" content="Play earth and wind magic cards, trigger height-6 terrain cascades and lead your army across a shifting 3D hex island. Play in your browser.">
+<meta property="og:description" content="Lead a squad of animals against Crimson, and play god cards that raise, sink and shove the ground. Play in your browser.">
 <meta property="og:image" content="https://phlawlessdevelopment.github.io/hand-god/gameplay.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/hand-god/">
 <meta name="theme-color" content="#1d2021">
@@ -35,8 +35,8 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Games</a><span class="sep" aria-hidden="true">/</span>Hand Gods</p>
   <h1>Hand Gods</h1>
-  <p class="summary">Play earth and wind magic cards, trigger terrain cascades and lead your army across a shifting 3D hex island.</p>
-  <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Deckbuilder</li><li>Tactics</li><li>Strategy</li><li>Turn-based</li><li>3D</li><li>Gamepad</li><li>Godot</li></ul>
+  <p class="summary">A small hex tactics game. Lead a squad of animals, and play god cards that raise, sink and shove the ground they stand on.</p>
+  <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Tactics</li><li>Strategy</li><li>Turn-based</li><li>3D</li><li>Gamepad</li><li>Godot</li></ul>
   <div class="actions">
     <a class="btn" href="/hand-god/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
     <a class="btn-secondary" href="#downloads">Downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -49,17 +49,17 @@
 </header>
 
 <figure class="mat hero">
-  <img src="/hand-god/gameplay.webp" width="1280" height="720" alt="Hand Gods gameplay on the Caldera Crown map. Azure units hold a ring of hexes around a flooded caldera while the Crimson army waits across the water, with Vortex, Gale, Eruption, Updraft and Sinkhole cards in hand." loading="eager">
-  <figcaption>A 5-card earth &amp; wind hand on the Caldera Crown map</figcaption>
+  <img src="/hand-god/gameplay.webp" width="1280" height="720" alt="Aiming the Eruption card on a hex island. Blue outlines mark the ground it will change and red badges show 2 damage to two Crimson units, with five painted cards in hand below." loading="eager">
+  <figcaption>Eruption, about to burst under two rivals</figcaption>
 </figure>
 <div class="shots">
   <figure class="mat shot">
-    <img src="/hand-god/title.webp" width="1280" height="720" alt="Hand Gods title screen: a crest of stone and wind hands around a crowned island, beside a 3D hex map with both keeps." loading="lazy">
+    <img src="/hand-god/title.webp" width="1280" height="720" alt="Hand Gods title screen: a crest of stone and wind hands around a crowned island, beside a hex island at sea with both squads on it." loading="lazy">
     <figcaption>Title screen</figcaption>
   </figure>
   <figure class="mat shot">
-    <img src="/hand-god/spell-preview.webp" width="1280" height="720" alt="Aiming the Vortex card, with arrows showing where each nearby unit will be pulled." loading="lazy">
-    <figcaption>Previewing where a wind spell will move units</figcaption>
+    <img src="/hand-god/spell-preview.webp" width="1280" height="720" alt="Aiming the Fault Line card, with badges showing the damage to four Crimson units and arrows showing where they will be pushed." loading="lazy">
+    <figcaption>The preview shows every hit and push before you commit</figcaption>
   </figure>
 </div>
 
@@ -69,15 +69,15 @@
       <dt>Status</dt>
       <dd>Playable in browser now</dd>
       <dt>Genre</dt>
-      <dd>Turn-based 3D hex tactics, deckbuilder</dd>
+      <dd>Turn-based hex tactics with cards</dd>
       <dt>Objective</dt>
-      <dd>Capture the Crimson keep or hold enough hexes first (the target depends on the map)</dd>
+      <dd>Defeat every rival</dd>
       <dt>Platforms</dt>
       <dd>Browser (live now) &amp; Desktop (Windows / Linux)</dd>
       <dt>Controls</dt>
       <dd>Mouse, keyboard or gamepad</dd>
-      <dt>Maps</dt>
-      <dd>Five built in, plus a level editor</dd>
+      <dt>Levels</dt>
+      <dd>Five, plus a level editor</dd>
     </dl>
   </aside>
   <article class="prose">
@@ -92,21 +92,32 @@
   </div>
 </div>
 
-<p class="lede">Lead your Azure kingdom across a shifting 3D hex island. Every turn you weave earth and wind magic from 14 spells — raising pillars, opening sinkholes, blasting enemies off cliffs and triggering chain-reaction height-6 cascades — while recruiting units, placing buildings and climbing the tech tree.</p>
+<p class="lede">You lead a squad of Azure animals against Crimson. On your turn each unit can move, then attack or use its ability, and your god cards change the ground under everyone. Defeat every rival to win.</p>
 
-<h2>Earth &amp; wind magic</h2>
+<h2>God cards</h2>
 <ul>
-  <li><strong>Earth bending (9 spells):</strong> <em>Stone Spire, Fault Line, Eruption, Sinkhole, Upheaval, Stone Draw, Awaken, Chasm</em> and <em>Tremor</em> reshape the island under your troops and foes.</li>
-  <li><strong>Wind bending (5 spells):</strong> <em>Gale, Vortex, Updraft, Cyclone</em> and <em>Tempest</em> shove enemies into holes, slam them into cliffs or vault your allies up high ground.</li>
-  <li><strong>Height-6 cascades:</strong> Raise any hex to height 6 and it bursts — shedding 6 levels, raising every neighbour by +1, claiming empty tiles and damaging adjacent enemies.</li>
-  <li><strong>Maps &amp; editor:</strong> Play on Twin Keeps, Straits, Sundered Isles, Sovereign Reach or Caldera Crown, or build your own.</li>
-  <li><strong>High ground &amp; tech:</strong> Attacking downhill deals +1 damage and extends Ranger reach. Research 9 technologies across Warfare, Realm and Arcana to unlock 7 buildings and elite units (Knights, Catapults and Shapers).</li>
+  <li><strong>109 cards, six decks:</strong> artillery, pitfall, chain, push, storm and pack. Each battle deals you and the rival a different deck at random.</li>
+  <li><strong>Raise:</strong> ground that rises under or beside a rival knocks it back.</li>
+  <li><strong>Sink:</strong> a unit that falls into a hole or off the edge dies.</li>
+  <li><strong>Burst:</strong> ground that reaches height 6 bursts, loses 6 levels and adds 1 to each hex around it, which can set off the next one.</li>
+</ul>
+
+<h2>Your squad</h2>
+<ul>
+  <li><strong>Ten units:</strong> Guard, Ranger, Knight, Catapult, Shaper, Scout, Lancer, Glider, Druid and Golem. Each has its own passive and an ability, like the Ranger's Hook or the Golem's Quake.</li>
+  <li><strong>High ground:</strong> attacking from higher up deals 1 more damage.</li>
+  <li><strong>No luck in combat:</strong> the preview shows exactly what will happen.</li>
+  <li><strong>Five levels:</strong> they start at three units a side and end at five, and you can fight them in any order. Or build your own in the level editor.</li>
 </ul>
 
 <h2>Controls</h2>
 <dl class="facts">
-  <dt>Mouse, keyboard or gamepad</dt>
-  <dd>Click or drag cards onto the island (or press 1–5), X redraw, B or click your keep to recruit/build, T tech tree, Tab next unit, U upgrade, Z undo, E end turn, Esc pause, ? how to play. The game follows whichever device you touched last.</dd>
+  <dt>Mouse</dt>
+  <dd>Click to select, move and attack, click or drag cards, right click to go back.</dd>
+  <dt>Keyboard</dt>
+  <dd>Arrows and Enter to select, move and attack, 1–9 cards, X ability, Tab next unit, Z undo, E end turn, P pause.</dd>
+  <dt>Gamepad</dt>
+  <dd>Left stick and A to select, move and attack, B back, LB/RB cards, X ability, RT next unit, LT undo, View then A to end turn, Menu pause.</dd>
 </dl>
 
 <div class="donate-card">
