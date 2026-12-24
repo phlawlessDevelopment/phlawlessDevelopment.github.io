@@ -1,220 +1,172 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>autet</title>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#16201a">
+<title>autet</title>
+<!--
+	The page around the web version. It looks like the title screen from the first
+	moment, so when the game is ready it only has to fade away. Everything sits where
+	it does on the game's 1600x900 canvas: --u is one canvas unit. Its pictures come
+	from tools/release/web_art.gd, and tools/release/build.sh puts them beside it.
+-->
+<style>
+:root { --u: min(calc(100vw / 1600), calc(100vh / 900)); }
+@supports (height: 100dvh) { :root { --u: min(calc(100vw / 1600), calc(100dvh / 900)); } }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; touch-action: none; }
+#canvas { display: block; outline: none; }
+#loading {
+	position: fixed; inset: 0; overflow: hidden; background: #000; color: #fff0cf;
+	font: calc(26 * var(--u)) / 1.35 "EB Garamond", Garamond, Georgia, serif;
+	user-select: none; -webkit-user-select: none; transition: opacity 0.7s ease-in-out;
 }
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
+#loading.done { opacity: 0; pointer-events: none; }
+#gate {
+	position: absolute; left: 50%; top: 50%; width: calc(1600 * var(--u)); height: calc(900 * var(--u));
+	transform: translate(-50%, -50%); overflow: hidden; background: #1c2a20;
 }
-
-#canvas {
-	display: block;
+#gate > * { position: absolute; }
+#painting { inset: 0; width: 100%; height: 100%; filter: blur(calc(2.5 * var(--u))) brightness(0.86); transform: scale(1.01); }
+#title { left: calc(630 * var(--u)); top: calc(192 * var(--u)); width: calc(340 * var(--u)); height: calc(130 * var(--u)); }
+#garland { left: calc(630 * var(--u)); top: calc(310 * var(--u)); width: calc(340 * var(--u)); height: calc(70 * var(--u)); overflow: visible; }
+#icon {
+	left: calc(715 * var(--u)); top: calc(430 * var(--u)); width: calc(170 * var(--u)); height: calc(170 * var(--u));
+	filter: drop-shadow(0 calc(5 * var(--u)) calc(9 * var(--u)) rgba(12, 6, 5, 0.6)); animation: breathe 5s ease-in-out infinite;
 }
-
-#canvas:focus {
-	outline: none;
+@keyframes breathe { 50% { transform: scale(1.03); } }
+.flower { opacity: 0.45; transform: scale(0.5); transition: opacity 0.9s ease-out, transform 0.9s ease-out; }
+.flower.open { opacity: 1; transform: none; }
+#trouble {
+	left: calc(520 * var(--u)); top: calc(420 * var(--u)); width: calc(480 * var(--u)); padding: calc(26 * var(--u)) calc(40 * var(--u));
+	background: #fdebc6; color: #4a2c1a; border-radius: calc(8 * var(--u)); text-align: center;
+	box-shadow: 0 calc(6 * var(--u)) calc(20 * var(--u)) rgba(12, 6, 5, 0.5); user-select: text; -webkit-user-select: text;
 }
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
+#trouble p { margin: 0 0 calc(10 * var(--u)); }
+#trouble small { display: block; font-size: 0.75em; opacity: 0.8; overflow-wrap: anywhere; }
+#trouble button {
+	margin-top: calc(14 * var(--u)); padding: calc(8 * var(--u)) calc(30 * var(--u)); font: inherit; color: #fff0cf;
+	background: #6b3a22; border: calc(2 * var(--u)) solid #180c0b; border-radius: calc(6 * var(--u)); cursor: pointer;
 }
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #242424;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
+[hidden] { display: none; }
+@media (prefers-reduced-motion: reduce) { #icon { animation: none; } .flower { transform: none; } }
+</style>
+<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
 
-	</head>
-	<body>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
+</head>
+<body>
+<canvas id="canvas">Your browser can't show the game.</canvas>
+<div id="loading">
+	<div id="gate">
+		<img id="painting" src="gate.webp" alt="">
+		<img id="title" src="title.webp" alt="autet">
+		<svg id="garland" viewBox="-170 48 340 70" role="progressbar" aria-label="Loading" aria-valuemin="0" aria-valuemax="100"></svg>
+		<img id="icon" src="index.icon.png" alt="">
+		<div id="trouble" role="alert" hidden>
+			<p id="trouble-words"></p>
+			<small id="trouble-details"></small>
+			<button type="button" onclick="location.reload()">Try again</button>
 		</div>
-
-		<script src="index.js"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":24347892,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
+	</div>
+	<noscript>The game needs JavaScript.</noscript>
+</div>
+<script src="index.js"></script>
+<script>
 (function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
+	const config = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16152896,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+	const engine = new Engine(config);
+	const loading = document.getElementById('loading');
+	const garland = document.getElementById('garland');
 
-	let initializing = true;
-	let statusMode = '';
+	// The same eight flowers as under the title in MenuScreen.
+	const COLORS = ['#f4a834', '#fb97c0', '#5bc2f9', '#f8dc69', '#f270a6', '#e0d9c8', '#9a60d1', '#ff8d61'];
+	const along = (t) => [(t - 0.5) * 290, 70 + 18 * Math.sin(t * Math.PI)];
+	const vine = Array.from({ length: 41 }, (_, i) => along(i / 40).join()).join(' ');
+	const petals = (r) => Array.from({ length: 5 }, (_, i) => {
+		const a = Math.PI * 2 * i / 5 - Math.PI / 2;
+		return `<circle cx="${Math.cos(a) * r * 0.64}" cy="${Math.sin(a) * r * 0.64}" r="${r * 0.39}"/>`;
+	}).join('') + `<circle r="${r * 0.38}"/>`;
+	garland.innerHTML = `<polyline points="${vine}" fill="none" stroke="#180c0b" stroke-opacity="0.6" stroke-width="5"/>`
+		+ `<polyline points="${vine}" fill="none" stroke="#7f9f48" stroke-width="2.4"/>`
+		+ COLORS.map((color, i) => {
+			const [x, y] = along((i + 0.5) / COLORS.length);
+			const leaves = [-1, 1].map((side) => `<path d="M${side * 13} 2q${side * 6} 0 ${side * 9} ${side * 9 - 1}q${side * -7} 0 ${side * -9} ${side * -9 + 1}" fill="#94b556"/>`).join('');
+			return `<g transform="translate(${x} ${y})">${leaves}<g class="flower"><g transform="translate(0 1)" fill="#180c0b" opacity="0.75">${petals(13)}</g>`
+				+ `<g fill="${color}">${petals(11)}</g><circle r="4.2" fill="#6d3a16"/></g></g>`;
+		}).join('');
+	const flowers = garland.querySelectorAll('.flower');
 
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
+	// The last flower is for starting up, once everything is here.
+	function progress(share) {
+		flowers.forEach((flower, i) => flower.classList.toggle('open', share * flowers.length >= i + 1));
+		garland.setAttribute('aria-valuenow', Math.round(share * 100));
 	}
 
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
+	function trouble(words, details) {
+		document.getElementById('trouble-words').textContent = words;
+		document.getElementById('trouble-details').textContent = details;
+		document.getElementById('icon').hidden = true;
+		document.getElementById('trouble').hidden = false;
+	}
+
+	// The game saves when it loses the focus, and a frame later that reaches the
+	// browser's storage. So take the focus for a moment when the pointer leaves the
+	// page, as it does on its way to close the tab, and give a tab that has just been
+	// hidden the few frames it needs, since it gets none of its own.
+	const canvas = document.getElementById('canvas');
+	const nextFrame = window.requestAnimationFrame.bind(window);
+	const waiting = new Map();
+	let spare = 0;
+	window.requestAnimationFrame = (step) => {
+		if (document.hidden && spare > 0) {
+			spare--;
+			return setTimeout(() => step(performance.now()), 30);
 		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
+		const id = nextFrame((now) => {
+			waiting.delete(id);
+			step(now);
 		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
+		waiting.set(id, step);
+		return id;
+	};
+	const save = () => ['blur', 'focus'].forEach((what) => canvas.dispatchEvent(new FocusEvent(what)));
+	document.addEventListener('visibilitychange', () => {
+		if (!document.hidden) return;
+		save();
+		spare = 20;
+		const steps = [...waiting];
+		waiting.clear();
+		steps.forEach(([id, step]) => {
+			cancelAnimationFrame(id);
+			setTimeout(() => step(performance.now()), 0);
+		});
+	});
+	document.documentElement.addEventListener('mouseleave', (event) => {
+		if (event.buttons === 0) save();
 	});
 
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
+	const missing = Engine.getMissingFeatures({ threads: false });
+	if (missing.length > 0) {
+		trouble("This browser can't open the garden. A newer one, or another one, should.", missing.join(', '));
+		return;
 	}
+	progress(0);
+	engine.startGame({
+		onProgress: (now, total) => progress(total > 0 ? 0.9 * now / total : 0),
+	}).then(() => {
+		progress(1);
+		// The title screen has been drawn after two frames.
+		requestAnimationFrame(() => requestAnimationFrame(() => {
+			loading.classList.add('done');
+			setTimeout(() => loading.remove(), 1000);
+		}));
+	}, (error) => {
+		console.error(error);
+		trouble("The garden didn't open. Check the connection and try again.", String((error && error.message) || error));
+	});
 }());
-		</script>
-	</body>
+</script>
+</body>
 </html>
 
