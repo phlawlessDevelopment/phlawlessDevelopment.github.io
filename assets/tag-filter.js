@@ -6,7 +6,7 @@
   const TAG_GROUPS = [
     ["Platform", "any", ["Browser", "Desktop", "Android"]],
     ["Players", "any", ["Local co-op", "Local versus", "Async PvP"]],
-    ["Genre", "all", ["Arcade", "Brawler", "Autobattler", "Deckbuilder", "Tactics", "Tabletop", "Puzzle", "Strategy"]],
+    ["Genre", "all", ["Arcade", "Brawler", "Autobattler", "Deckbuilder", "Tactics", "Tabletop", "Puzzle", "Idle", "Strategy"]],
     ["Features", "all", ["Cosy", "Turn-based", "3D", "Portrait", "Gamepad"]],
   ];
 
