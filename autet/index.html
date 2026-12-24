@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Autet | Phlawless Games</title>
-<meta name="description" content="Autet is a cosy gardening contest autobattler in Godot. Fit plants into a raised bed on a triangle grid, grow it section by section and out-bloom your rivals. Play in your browser.">
+<meta name="description" content="Autet is a cosy game about a garden that plays itself, made in Godot. Fit plants together on a triangle grid and listen to them bloom. Play in your browser.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Autet | Phlawless Games">
-<meta property="og:description" content="A cosy gardening contest autobattler. Turn, flip and fit plants into your bed, then watch them bloom against a rival garden. Play in your browser.">
-<meta property="og:image" content="https://phlawlessdevelopment.github.io/autet/battle.webp">
+<meta property="og:description" content="A cosy garden that plays itself. Fit the plants together and listen to it bloom. Play in your browser.">
+<meta property="og:image" content="https://phlawlessdevelopment.github.io/autet/autumn.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/autet/">
 <meta name="theme-color" content="#1d2021">
 <link rel="icon" href="/icon.png">
@@ -35,8 +35,8 @@
 <header class="page-head project-head">
   <p class="crumbs"><a href="/">Games</a><span class="sep" aria-hidden="true">/</span>Autet</p>
   <h1>Autet</h1>
-  <p class="summary">A cosy gardening contest autobattler. Fit plants into a raised bed and out-bloom the rival garden.</p>
-  <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Autobattler</li><li>Puzzle</li><li>Strategy</li><li>Cosy</li><li>Godot</li></ul>
+  <p class="summary">A cosy garden that plays itself. Fit the plants together and listen to it bloom.</p>
+  <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Puzzle</li><li>Idle</li><li>Cosy</li><li>Godot</li></ul>
   <div class="actions">
     <a class="btn" href="/autet/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
     <a class="btn-secondary" href="#downloads">Downloads <span class="arrow" aria-hidden="true">&rarr;</span></a>
@@ -49,17 +49,17 @@
 </header>
 
 <figure class="mat hero">
-  <img src="/autet/battle.webp" width="1280" height="720" alt="Autet garden show. Your irregular raised bed, packed with flowers, blooms opposite the Florist's hexagonal bed, with a ribbon progress bar along the top." loading="eager">
-  <figcaption>Your garden and a rival's blooming in the show</figcaption>
+  <img src="/autet/autumn.webp" width="1280" height="720" alt="Autet in autumn. A large garden of interlocking triangle-grid plants blooms on the left above the allotment, with neighbours' requests and a seed stall on the right." loading="eager">
+  <figcaption>A full garden in autumn</figcaption>
 </figure>
 <div class="shots">
   <figure class="mat shot">
-    <img src="/autet/shop.webp" width="1280" height="720" alt="Autet Flower Shop. A planted raised bed and allotment sit on the wooden bench to the left of six plants for sale on burlap." loading="lazy">
-    <figcaption>Buying and fitting plants at the Flower Shop</figcaption>
+    <img src="/autet/first-garden.webp" width="1280" height="720" alt="Autet near the start, with a small garden bed, a few plants and the first seeds for sale." loading="lazy">
+    <figcaption>The first small garden</figcaption>
   </figure>
   <figure class="mat shot">
-    <img src="/autet/start.webp" width="1280" height="720" alt="Autet gardener choice between the Topiarist, the Perfumer and the Rambler, each shown with their plants." loading="lazy">
-    <figcaption>Picking your gardener</figcaption>
+    <img src="/autet/winter.webp" width="1280" height="720" alt="Autet in winter, with a grown garden blooming in the snow." loading="lazy">
+    <figcaption>The same quiet work in winter</figcaption>
   </figure>
 </div>
 
@@ -67,21 +67,21 @@
   <aside class="aside" aria-label="Game facts">
     <dl class="facts">
       <dt>Status</dt>
-      <dd>Playable in browser now</dd>
+      <dd>Finished, version 1.0.0</dd>
       <dt>Genre</dt>
-      <dd>Gardening autobattler, spatial puzzle</dd>
-      <dt>Run length</dt>
-      <dd>Up to 8 ribbons with 3 roses to lose</dd>
+      <dd>Cosy gardening, spatial puzzle, idle</dd>
+      <dt>Length</dt>
+      <dd>About two to three hours to the Open Day, then keep playing</dd>
       <dt>Platforms</dt>
       <dd>Browser (live now) &amp; Desktop (Windows / Linux)</dd>
       <dt>Controls</dt>
-      <dd>Mouse (click/drag), R rotate, F flip, Space battle speed</dd>
+      <dd>Mouse or touch. R turn, F flip, E feed, Tab restock, A almanac</dd>
     </dl>
   </aside>
   <article class="prose">
 <div class="downloads-panel" id="downloads">
   <h3>Play &amp; download</h3>
-  <p>Play Autet directly in your browser right now — three gardeners, the nursery and flower shop, and full 8-ribbon runs. Desktop builds will be linked below once packaged.</p>
+  <p>Play the finished game in your browser. It needs WebGL 2 and is about a 26 MB download. Your garden saves itself in the browser. Desktop builds will be linked below once published.</p>
   <div class="download-links">
     <a class="btn" href="/autet/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
     <!-- TODO: replace spans with <a class="btn-secondary" href="..."> when desktop builds are published -->
@@ -90,20 +90,23 @@
   </div>
 </div>
 
-<p class="lede">Pick a gardener, plant a small raised bed and grow it across a run of garden shows. Plants come in sixteen shapes made of triangles, so turn them in 60&deg; steps, flip them and lock them edge to edge. What touches what can matter as much as what each plant does.</p>
+<p class="lede">Buy seeds, raise them in the allotment, and fit the grown plants into a garden of triangles. Each one blooms in its own time, helps the plants it touches and plays a soft note. Nothing wilts, and there is no hurry.</p>
 
-<h2>Gardeners, beds &amp; blooms</h2>
+<h2>Plants, neighbours &amp; seasons</h2>
 <ul>
-  <li><strong>Three gardeners:</strong> The Topiarist, Perfumer and Rambler each have their own nine plants, three ways to build and a few starting beds.</li>
-  <li><strong>Seeds or blooms:</strong> The Nursery sells cheap seeds that take a few shows to grow. The Flower Shop sells grown plants that cost more and bloom straight away.</li>
-  <li><strong>Growing the bed:</strong> Attach up to seven more sections wherever one lies flush, and keep spare plants in your allotment.</li>
-  <li><strong>Garden shows:</strong> Your bed enters on its own. Each plant blooms on its own timer, and the first garden to reach full bloom takes First Prize. Beat a rival and you can keep a cutting from their bed.</li>
+  <li><strong>Where things go:</strong> 24 plants in 16 shapes lock together on the grid, and most care who they're next to. Oak earns double when there's dew on it, and Boxwood leaves dew on its neighbours. Moving things is always free.</li>
+  <li><strong>Three neighbours:</strong> Basil, Violet and Rowan pin requests to your board. Help them and they teach you their plants and give you ribbons, which make room for a bigger garden or allotment.</li>
+  <li><strong>Four seasons:</strong> Each has its own painting, music and plants at their best, and the blooms play in tune with the music.</li>
+  <li><strong>Things to find:</strong> Eight visitors drop by, there are nine keepsakes to collect, and an almanac fills up as you go.</li>
+  <li><strong>While you're away:</strong> The garden goes on earning a little for up to four hours while the game is closed.</li>
 </ul>
 
 <h2>Controls</h2>
 <dl class="facts">
-  <dt>Shop &amp; bed</dt>
-  <dd>Click a plant to pick it up, drag a box to move several (Shift-click to add or remove), R or the scroll wheel to turn, F to flip, right-click or Esc to put back, drop onto the burlap to sell. In a show, Space cycles 1x / 2x / 4x speed.</dd>
+  <dt>Garden</dt>
+  <dd>Click or drag to pick up and put down, R or the mouse wheel to turn, F to flip, Esc or right-click to put back. Shift-click or drag a box to pick out several plants. Drop a plant on the stall to sell it.</dd>
+  <dt>Everything else</dt>
+  <dd>E feeds the plant under the pointer, Tab restocks the stall, A opens the almanac and Esc opens the menu. All of it also works with the left button alone, or a finger.</dd>
 </dl>
 
 <div class="donate-card">
