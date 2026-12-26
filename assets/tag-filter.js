@@ -21,6 +21,8 @@
   const clearButtons = document.querySelectorAll(".clear-tags");
   const noMatch = document.querySelector(".no-match");
   const counts = document.querySelectorAll("[data-count]");
+  const unit = document.querySelector("[data-unit]");
+  const shortcuts = root.querySelectorAll("[data-filter]");
 
   const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -91,7 +93,13 @@
       shown += on;
     });
     counts.forEach(n => { n.textContent = shown; });
+    unit.textContent = shown === 1 ? "game" : "games";
     noMatch.hidden = shown > 0;
+    shortcuts.forEach(button => {
+      const key = button.dataset.filter;
+      const active = key ? selected.size === 1 && selected.has(key) : selected.size === 0;
+      button.setAttribute("aria-pressed", String(active));
+    });
 
     // Each option counts the games that have that tag and match every other
     // filter. In an "any" group its siblings are ignored, so Android counts
@@ -133,6 +141,13 @@
     if (e.target.matches("input")) toggle(e.target.value);
   });
   document.addEventListener("click", e => {
+    // A shortcut starts a fresh filter. Card tags and the menu refine it.
+    const shortcut = e.target.closest("[data-filter]");
+    if (shortcut) {
+      const key = shortcut.dataset.filter;
+      selected = new Set(key ? [key] : []);
+      render();
+    }
     const tag = e.target.closest(".tag");
     if (tag && (grid.contains(tag) || activeList.contains(tag))) toggle(tag.dataset.tag);
     if (e.target.closest(".clear-tags")) { selected = new Set(); render(); }
