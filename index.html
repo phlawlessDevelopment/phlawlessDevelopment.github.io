@@ -8,253 +8,203 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Phlawless Games | Play in browser &amp; download">
 <meta property="og:description" content="Play eight indie Godot games right in your browser, check out Phlawless Autochess on Android, or support development via PayPal.">
-<meta property="og:image" content="https://phlawlessdevelopment.github.io/dont-dance/character-select.webp">
+<meta property="og:image" content="https://phlawlessdevelopment.github.io/dont-dance/title.webp">
 <link rel="canonical" href="https://phlawlessdevelopment.github.io/">
 <meta name="theme-color" content="#1d2021">
 <link rel="icon" href="/icon.png">
 <link rel="preload" href="/assets/fonts/figtree-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/assets/fonts/JetBrainsMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/JetBrainsMono-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
-<div class="shell">
+<div class="shell home">
 <header class="rail">
-  <a class="wordmark" href="/">Phlawless<br> Games</a>
-  <div class="who">
-    <p class="name">Louis Hopkins</p>
-    <p class="tag">Indie games.</p>
-  </div>
+  <span class="free">Free to play</span>
   <nav class="rail-nav" aria-label="Site">
-    <a href="/" aria-current="page">Games</a>
-    <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub</a>
+    <a href="https://github.com/phlawlessDevelopment" rel="me noopener">GitHub <span aria-hidden="true">↗</span></a>
     <a class="donate-nav" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate</a>
   </nav>
-  <p class="rail-foot">Browser / Desktop / Android</p>
 </header>
 <main class="main" id="content">
-<header class="page-head home-head">
-  <p class="prompt" aria-hidden="true"><span class="path">~/games</span><span class="sigil">$</span><span class="cmd">ls</span></p>
-  <h1>Phlawless Games<span class="cursor" aria-hidden="true"></span></h1>
-  <p class="intro">Indie games by Louis Hopkins. Eight games are playable right now in your desktop browser, and Phlawless Autochess is built for Android.</p>
+<header class="home-head">
+  <h1>Phlawless <span>Games</span></h1>
+  <p>Independent games by Louis Hopkins.</p>
 </header>
-
-<section class="donate-banner" aria-label="Support Phlawless Games">
-  <div>
-    <p><strong>Enjoying the games?</strong> Everything here is made independently and free to play.</p>
-    <p class="donate-sub">If you'd like to support development, you can drop a tip via PayPal.</p>
-  </div>
-  <div id="donate-button-container">
-  <div id="donate-button"></div>
-  <script src="https://www.paypalobjects.com/donate/sdk/donate-sdk.js" charset="UTF-8"></script>
-  <script>
-  PayPal.Donation.Button({
-  env:'production',
-  hosted_button_id:'8VN64XL3H6NAS',
-  image: {
-  src:'https://www.paypalobjects.com/en_US/GB/i/btn/btn_donateCC_LG.gif',
-  alt:'Donate with PayPal button',
-  title:'PayPal - The safer, easier way to pay online!',
-  }
-  }).render('#donate-button');
-  </script>
-  <noscript><a class="btn-paypal" href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a></noscript>
-  </div>
-</section>
 
 <div class="toolbar">
   <div class="tag-filter" hidden>
+    <div class="quick" role="group" aria-label="Quick filters">
+      <button type="button" data-filter="">All games</button>
+      <button type="button" data-filter="arcade">Arcade</button>
+      <button type="button" data-filter="strategy">Strategy</button>
+      <button type="button" data-filter="local-co-op">Local co-op</button>
+      <button type="button" data-filter="cosy">Cosy</button>
+      <button type="button" data-filter="android">Android</button>
+    </div>
     <details class="tag-menu">
-      <summary><span>tags</span><span class="n" data-selected hidden></span></summary>
+      <summary>More tags <span class="n" data-selected hidden></span></summary>
       <div class="tag-panel" role="group" aria-label="Filter games by tag"></div>
     </details>
-    <ul class="active-tags" aria-label="Active filters"></ul>
-    <button class="clear-tags" type="button" hidden>clear</button>
+    <div class="selection">
+      <ul class="active-tags" aria-label="Active filters"></ul>
+      <button class="clear-tags" type="button" hidden>Clear filters</button>
+    </div>
   </div>
-  <p class="count" aria-live="polite"><b data-count>9</b>games</p>
+  <p class="count" aria-live="polite" aria-atomic="true"><span data-count>9</span> <span data-unit>games</span></p>
 </div>
 
-<!-- One <li class="project"> per game. Its .stack tags drive the tag filter; group and order them in /assets/tag-filter.js. -->
+<!-- The first two tags appear on each card. All tags are available under More tags. -->
 <ul class="grid" role="list">
 
-  <li class="project is-focused">
-    <p class="pane-title" aria-hidden="true">~/games/dont-dance</p>
+  <li class="project" style="--accent: var(--purple)">
     <a class="thumb" href="/dont-dance/" tabindex="-1" aria-hidden="true">
-      <img src="/dont-dance/character-select.webp" width="1280" height="720" alt="" loading="eager">
+      <img src="/dont-dance/title.webp" width="1280" height="720" alt="" loading="eager">
     </a>
     <div class="project-body">
-      <p class="kind playable">playable in browser</p>
+      <ul class="stack" aria-label="Tags"><li>Arcade</li><li>Local co-op</li><li>Browser</li><li>Desktop</li><li>Cosy</li><li>Gamepad</li></ul>
       <h2><a href="/dont-dance/">Don't Dance</a></h2>
-      <p class="summary">A wee 2D arcade game about a tired monster trying to sleep while tiny puffs sing in its bedroom. Play solo or local co-op.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Local co-op</li><li>Arcade</li><li>Cosy</li><li>Gamepad</li></ul>
-      <p class="status">Web player live</p>
+      <p class="summary">Hush the singers so your monster can sleep.</p>
       <div class="actions">
-        <a class="btn" href="/dont-dance/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/dont-dance/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="/dont-dance/play/" aria-label="Play Don't Dance in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/dont-dance/" aria-label="Info and downloads for Don't Dance">Info <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </li>
 
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/combo-rooms</p>
+  <li class="project" style="--accent: var(--blue)">
     <a class="thumb" href="/combo-rooms/" tabindex="-1" aria-hidden="true">
       <img src="/combo-rooms/action.webp" width="1280" height="720" alt="" loading="eager">
     </a>
     <div class="project-body">
-      <p class="kind playable">playable in browser</p>
+      <ul class="stack" aria-label="Tags"><li>Brawler</li><li>Local versus</li><li>Browser</li><li>Desktop</li><li>Arcade</li><li>Gamepad</li></ul>
       <h2><a href="/combo-rooms/">Combo Rooms</a></h2>
-      <p class="summary">THPS Graffiti as a rooftop brawler. Land the highest combo in a room to claim it in your colour before the 3:00 clock runs out.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Local versus</li><li>Arcade</li><li>Brawler</li><li>Gamepad</li></ul>
-      <p class="status">Web player live</p>
+      <p class="summary">Claim rooftops with the highest combo.</p>
       <div class="actions">
-        <a class="btn" href="/graph/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/combo-rooms/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="/graph/" aria-label="Play Combo Rooms in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/combo-rooms/" aria-label="Info and downloads for Combo Rooms">Info <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </li>
 
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/combo-delve</p>
+  <li class="project" style="--accent: var(--yellow)">
     <a class="thumb" href="/combo-delve/" tabindex="-1" aria-hidden="true">
-      <img src="/combo-delve/action.webp" width="1280" height="720" alt="" loading="lazy">
+      <img src="/combo-delve/action.webp" width="1280" height="720" alt="" loading="eager">
     </a>
     <div class="project-body">
-      <p class="kind playable">playable in browser</p>
+      <ul class="stack" aria-label="Tags"><li>Brawler</li><li>Arcade</li><li>Browser</li><li>Desktop</li><li>Gamepad</li></ul>
       <h2><a href="/combo-delve/">Combo Delve</a></h2>
-      <p class="summary">A single-player extraction brawler. Raid a castle, clear rooms with varied combos and carry the loot out before the clock runs down.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Arcade</li><li>Brawler</li><li>Gamepad</li></ul>
-      <p class="status">Web player live</p>
+      <p class="summary">Fight through a castle and escape with the loot.</p>
       <div class="actions">
-        <a class="btn" href="/combo-delve/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/combo-delve/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="/combo-delve/play/" aria-label="Play Combo Delve in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/combo-delve/" aria-label="Info and downloads for Combo Delve">Info <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </li>
 
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/autochess</p>
-    <a class="thumb phones" href="/autochess/" tabindex="-1" aria-hidden="true">
-      <img src="/autochess/home.webp" width="720" height="1280" alt="" loading="eager">
-      <img src="/autochess/board.webp" width="720" height="1280" alt="" loading="eager">
-      <img src="/autochess/roster.webp" width="720" height="1280" alt="" loading="lazy">
-    </a>
-    <div class="project-body">
-      <p class="kind android">android</p>
-      <h2><a href="/autochess/">Phlawless Autochess</a></h2>
-      <p class="summary">Portrait one-thumb autochess for Android, a bit like TFT, with async arena rounds and no real-time server needed.</p>
-      <ul class="stack" aria-label="Tags"><li>Android</li><li>Async PvP</li><li>Autobattler</li><li>Strategy</li><li>Portrait</li></ul>
-      <p class="status wip">Closed testing on Google Play</p>
-      <div class="actions">
-        <a class="btn" href="/autochess/#downloads">Android &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/autochess/privacy/">Privacy <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </li>
-
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/maj-die</p>
-    <a class="thumb" href="/maj-die/" tabindex="-1" aria-hidden="true">
-      <img src="/maj-die/gameplay.webp" width="1280" height="720" alt="" loading="lazy">
-    </a>
-    <div class="project-body">
-      <p class="kind playable">playable in browser</p>
-      <h2><a href="/maj-die/">Maj-Die</a></h2>
-      <p class="summary">A four-seat tabletop dice-building game. Take from the tray or claim discards, lock dice, roll, and declare before the table beats your hand.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Local versus</li><li>Tabletop</li><li>Strategy</li><li>Turn-based</li><li>3D</li><li>Gamepad</li></ul>
-      <p class="status">Web player live</p>
-      <div class="actions">
-        <a class="btn" href="/maj-die/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/maj-die/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </li>
-
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/hand-god</p>
-    <a class="thumb" href="/hand-god/" tabindex="-1" aria-hidden="true">
-      <img src="/hand-god/gameplay.webp" width="1280" height="720" alt="" loading="lazy">
-    </a>
-    <div class="project-body">
-      <p class="kind playable">playable in browser</p>
-      <h2><a href="/hand-god/">Hand Gods</a></h2>
-      <p class="summary">A small hex tactics game. Lead a squad of animals, and play god cards that raise, sink and shove the ground they stand on.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Tactics</li><li>Strategy</li><li>Turn-based</li><li>3D</li><li>Gamepad</li></ul>
-      <p class="status">Web player live</p>
-      <div class="actions">
-        <a class="btn" href="/hand-god/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/hand-god/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </li>
-
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/autet</p>
+  <li class="project" style="--accent: var(--green)">
     <a class="thumb" href="/autet/" tabindex="-1" aria-hidden="true">
       <img src="/autet/autumn.webp" width="1280" height="720" alt="" loading="lazy">
     </a>
     <div class="project-body">
-      <p class="kind playable">playable in browser</p>
+      <ul class="stack" aria-label="Tags"><li>Puzzle</li><li>Cosy</li><li>Browser</li><li>Desktop</li><li>Idle</li></ul>
       <h2><a href="/autet/">Autet</a></h2>
-      <p class="summary">A cosy garden that plays itself. Fit plants together on a triangle grid, help three neighbours and listen to it all bloom.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Puzzle</li><li>Idle</li><li>Cosy</li></ul>
-      <p class="status">Web player live</p>
+      <p class="summary">Piece together a garden that plays music.</p>
       <div class="actions">
-        <a class="btn" href="/autet/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/autet/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="/autet/play/" aria-label="Play Autet in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/autet/" aria-label="Info and downloads for Autet">Info <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </li>
 
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/vi-king</p>
+  <li class="project" style="--accent: var(--blue)">
+    <a class="thumb" href="/hand-god/" tabindex="-1" aria-hidden="true">
+      <img src="/hand-god/gameplay.webp" width="1280" height="720" alt="" loading="lazy">
+    </a>
+    <div class="project-body">
+      <ul class="stack" aria-label="Tags"><li>Tactics</li><li>Turn-based</li><li>Browser</li><li>Desktop</li><li>Strategy</li><li>3D</li><li>Gamepad</li></ul>
+      <h2><a href="/hand-god/">Hand Gods</a></h2>
+      <p class="summary">Shift the ground beneath rival squads.</p>
+      <div class="actions">
+        <a class="btn" href="/hand-god/play/" aria-label="Play Hand Gods in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/hand-god/" aria-label="Info and downloads for Hand Gods">Info <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </li>
+
+  <li class="project" style="--accent: var(--orange)">
     <a class="thumb" href="/vi-king/" tabindex="-1" aria-hidden="true">
       <img src="/vi-king/fight.webp" width="1280" height="720" alt="" loading="lazy">
     </a>
     <div class="project-body">
-      <p class="kind playable">playable in browser</p>
+      <ul class="stack" aria-label="Tags"><li>Arcade</li><li>Gamepad</li><li>Browser</li><li>Desktop</li></ul>
       <h2><a href="/vi-king/">Vi-King</a></h2>
-      <p class="summary">A fast top-down action game. Dash through ten halls of traps and undead with a spear and a shield you can throw, and race the clock for gold.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Desktop</li><li>Arcade</li><li>Gamepad</li></ul>
-      <p class="status">Web player live</p>
+      <p class="summary">Spear your way through ten halls of undead.</p>
       <div class="actions">
-        <a class="btn" href="/vi-king/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/vi-king/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="/vi-king/play/" aria-label="Play Vi-King in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/vi-king/" aria-label="Info and downloads for Vi-King">Info <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </li>
 
-  <li class="project">
-    <p class="pane-title" aria-hidden="true">~/games/ph-tcg</p>
+  <li class="project" style="--accent: var(--orange)">
+    <a class="thumb" href="/maj-die/" tabindex="-1" aria-hidden="true">
+      <img src="/maj-die/gameplay.webp" width="1280" height="720" alt="" loading="lazy">
+    </a>
+    <div class="project-body">
+      <ul class="stack" aria-label="Tags"><li>Tabletop</li><li>Strategy</li><li>Browser</li><li>Desktop</li><li>Local versus</li><li>Turn-based</li><li>3D</li><li>Gamepad</li></ul>
+      <h2><a href="/maj-die/">Maj-Die</a></h2>
+      <p class="summary">Build a winning hand from dice and discards.</p>
+      <div class="actions">
+        <a class="btn" href="/maj-die/play/" aria-label="Play Maj-Die in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/maj-die/" aria-label="Info and downloads for Maj-Die">Info <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </li>
+
+  <li class="project" style="--accent: var(--aqua)">
+    <a class="thumb phones" href="/autochess/" tabindex="-1" aria-hidden="true">
+      <img src="/autochess/home.webp" width="720" height="1280" alt="" loading="lazy">
+      <img src="/autochess/board.webp" width="720" height="1280" alt="" loading="lazy">
+      <img src="/autochess/roster.webp" width="720" height="1280" alt="" loading="lazy">
+    </a>
+    <div class="project-body">
+      <ul class="stack" aria-label="Tags"><li>Strategy</li><li>Android</li><li>Async PvP</li><li>Autobattler</li><li>Portrait</li></ul>
+      <h2><a href="/autochess/">Phlawless Autochess</a></h2>
+      <p class="summary">Merge units and take on rival squads.</p>
+      <div class="actions">
+        <a class="btn" href="/autochess/#downloads" aria-label="Closed testing for Phlawless Autochess on Android">Closed testing</a>
+        <a class="text-link" href="/autochess/" aria-label="Info and downloads for Phlawless Autochess">Info <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </li>
+
+  <li class="project" style="--accent: var(--purple)">
     <a class="thumb phones" href="/ph-tcg/" tabindex="-1" aria-hidden="true">
       <img src="/ph-tcg/title.webp" width="720" height="1280" alt="" loading="lazy">
       <img src="/ph-tcg/board.webp" width="720" height="1280" alt="" loading="lazy">
       <img src="/ph-tcg/map.webp" width="720" height="1280" alt="" loading="lazy">
     </a>
     <div class="project-body">
-      <p class="kind playable">playable in browser</p>
+      <ul class="stack" aria-label="Tags"><li>Deckbuilder</li><li>Strategy</li><li>Browser</li><li>Android</li><li>Turn-based</li><li>Portrait</li></ul>
       <h2><a href="/ph-tcg/">PH-TCG</a></h2>
-      <p class="summary">A quick card battler in portrait. Pick one of five factions, fight over three lanes and take your five Prize cards before your opponent takes theirs.</p>
-      <ul class="stack" aria-label="Tags"><li>Browser</li><li>Android</li><li>Deckbuilder</li><li>Strategy</li><li>Turn-based</li><li>Portrait</li></ul>
-      <p class="status">Web player live</p>
+      <p class="summary">Battle across three lanes for five Prize cards.</p>
       <div class="actions">
-        <a class="btn" href="/ph-tcg/play/">Play in browser <span class="arrow" aria-hidden="true">&rarr;</span></a>
-        <a class="text-link" href="/ph-tcg/">Downloads &amp; info <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="/ph-tcg/play/" aria-label="Play PH-TCG in browser"><span aria-hidden="true">▶</span> Play</a>
+        <a class="text-link" href="/ph-tcg/" aria-label="Info and downloads for PH-TCG">Info <span aria-hidden="true">↗</span></a>
       </div>
     </div>
   </li>
 
 </ul>
-<p class="no-match" hidden>No games match. <button class="clear-tags" type="button">clear</button></p>
-
-<footer class="statusline">
-  <span class="statusline-links">
-    <span>~/games</span>
-    <a href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Donate with PayPal</a>
-  </span>
-  <span><b data-count>9</b>games</span>
-</footer>
+<p class="no-match" hidden>No games match. <button class="clear-tags" type="button">Clear filters</button></p>
 </main>
-<script src="/assets/tag-filter.js" defer></script>
+
+<footer class="support">
+  <p>Eight games run in your desktop browser. Phlawless Autochess is in closed testing on Android. <a href="/autochess/privacy/">Autochess privacy</a></p>
+  <a href="https://www.paypal.com/donate/?hosted_button_id=8VN64XL3H6NAS" rel="noopener" target="_blank">Support development via PayPal <span aria-hidden="true">↗</span></a>
+</footer>
 </div>
+<script src="/assets/tag-filter.js" defer></script>
 </body>
 </html>

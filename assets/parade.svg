@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 180">
+  <defs>
+    <path id="sprite" fill-rule="evenodd" d="M2 0h1v1H2zm8 0h1v1h-1zM3 1h1v1H3zm6 0h1v1H9zM2 3h2V2h5v1h2v1h1v1h1v4h-2V7h-1v2H8V8H5v1H3V7H2v2H0V5h1V4h1zm1 1v2h2V4zm5 0v2h2V4zM1 9h2v1H1zm9 0h2v1h-2z"/>
+    <path id="star" d="M0-7 2-2 7 0 2 2 0 7-2 2-7 0-2-2Z"/>
+  </defs>
+  <g shape-rendering="crispEdges">
+    <use href="#sprite" transform="translate(55 90) scale(7.5)" fill="#b8bb26"/>
+    <use href="#sprite" transform="translate(164 25) scale(10.5)" fill="#fe8019"/>
+    <use href="#sprite" transform="translate(316 97) scale(6)" fill="#d3869b"/>
+  </g>
+  <g fill="#fabd2f">
+    <use href="#star" x="96" y="38"/>
+    <use href="#star" x="237" y="151"/>
+    <use href="#star" transform="translate(398 62) scale(.65)"/>
+  </g>
+  <path stroke="#83a598" stroke-width="3" d="M345 28v13m-6.5-6.5h13"/>
+  <path stroke="#fabd2f" stroke-width="3" d="M30 139v13m-6.5-6.5h13"/>
+</svg>
