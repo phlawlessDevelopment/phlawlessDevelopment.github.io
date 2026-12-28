@@ -1,22 +1,29 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Fourfold</title>
 <link rel="icon" href="assets/fourfold.png">
 <style>
-html, body { margin: 0; height: 100%; background: #17130f; overflow: hidden; }
-#game { display: block; width: 100vw; height: 100vh; outline: none; touch-action: none; }
-#status { position: fixed; inset: 0; margin: 0; display: grid; place-items: center; padding: 2rem; box-sizing: border-box;
-  color: #f3e3c3; font: 1.15rem/1.4 system-ui, sans-serif; text-align: center; pointer-events: none; }
-#status[hidden] { display: none; }
+  html, body { margin: 0; height: 100%; background: #1a1413; overflow: hidden; }
+  canvas { display: block; width: 100vw; height: 100vh; outline: none; touch-action: none; }
+  #note { position: fixed; inset: 0; display: grid; place-content: center; text-align: center; white-space: pre-line;
+    color: #f3e3bf; font: 18px/1.5 system-ui, sans-serif; pointer-events: none; padding: 2rem; }
+  #stats { position: fixed; left: 8px; top: 8px; color: #fff; background: #000a; font: 12px/1.4 monospace; padding: 4px 8px; white-space: pre; }
 </style>
-</head>
-<body>
-<canvas id="game" tabindex="0" aria-label="Fourfold"></canvas>
-<p id="status" role="status">Loading…</p>
-<noscript>Fourfold needs JavaScript to run.</noscript>
-<script src="fourfold.js"></script>
-</body>
-</html>
+<canvas id="game" tabindex="0"></canvas>
+<div id="note">Fourfold</div>
+<script>
+  // The first web release kept saves as "fourfold:name". Carry them over once.
+  try {
+    for (const name of ["journey.txt", "settings.txt"]) {
+      let old = localStorage.getItem("fourfold:" + name);
+      if (old === null) continue;
+      // The game now refuses a journey without a list of places found, so give it an empty one.
+      if (name === "journey.txt" && old.startsWith("fourfold 1\n") && !old.includes("\nplaces")) old += "places\n";
+      if (localStorage.getItem("fourfold/" + name) === null) localStorage.setItem("fourfold/" + name, old);
+      localStorage.removeItem("fourfold:" + name);
+    }
+  } catch { /* Storage is blocked: nothing to carry over. */ }
+</script>
+<script type="module" src="host.js"></script>

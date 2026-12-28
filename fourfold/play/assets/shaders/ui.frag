@@ -1,6 +1,7 @@
 #version 300 es
 precision highp float;
 in vec2 v_uv;
+in vec2 v_page;
 in vec4 v_color;
 flat in vec4 v_kind;
 uniform sampler2D u_font;
@@ -88,7 +89,15 @@ float icon(int id, vec2 p) {
 void main() {
     int kind = int(v_kind.x + 0.5);
     vec4 c = v_color;
-    if (kind == 11) {
+    if (kind == 12) {                   // stroke with round ends: half length in y, radius in z, fraying in w
+        float d = length(vec2(max(abs(v_uv.x) - v_kind.y, 0.0), v_uv.y)) - v_kind.z;
+        if (v_kind.w > 0.0) {
+            // Page coordinates, so neighbouring strokes fray and mottle as one.
+            d += ((noise(v_page * 0.11) - 0.5) + (noise(v_page * 0.41) - 0.5) * 0.45) * v_kind.w;
+            c.rgb *= 0.92 + 0.13 * noise(v_page * 0.035) + 0.06 * noise(v_page * vec2(0.12, 0.6)) + 0.03 * hash(floor(v_page * 1.6));
+        }
+        c.a *= ink(d);
+    } else if (kind == 11) {
         float angle = fract(atan(v_uv.x, -v_uv.y) / 6.2831853 + 1.0);
         c.a *= ink(abs(length(v_uv) - 0.93) - 0.045) * step(angle, v_kind.y);
     } else if (kind == 10) {
