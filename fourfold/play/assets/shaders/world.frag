@@ -20,7 +20,14 @@ uniform vec3 u_fog;
 uniform vec3 u_under;        // light thrown up by whatever fills the drops
 uniform vec2 u_haze;         // height of that fill, and how thickly mist hangs over it
 uniform float u_time;
+#ifdef FADE
+// The same surface with holes in it, for props that may stand between the eye and the hero. Only
+// this variant discards, so everything drawn without it keeps its early depth test.
+uniform vec3 u_hero;
+const int u_kind = 1;
+#else
 uniform int u_kind;          // 0 figures, 1 props, 2 terrain, 3 water, lava, cloud and mist
+#endif
 uniform vec4 u_lamps[16];    // pairs: xyz + radius, rgb
 uniform int u_lamp_count;
 layout(location=0) out vec4 o_color;
@@ -116,6 +123,39 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
     vec2 p = w.xz;
     glow = 0.0;
     float brush = daub(p * 0.55), fine = noise(p * 5.0), tone = tones(brush * 0.8 + fine * 0.2);
+    vec3 paved = vec3(0.0);
+    float in_hub = 0.0;
+    float r_hub = length(p);
+    if (r_hub < 17.5) {
+        // The round plaza, and a paved road out through each gate with its element's colour down both sides.
+        vec2 way = p / max(r_hub, 0.01);
+        const vec2 ways[5] = vec2[5](vec2(-0.058, -0.998), vec2(-0.992, 0.125), vec2(0.124, 0.992), vec2(-0.70, 0.714), vec2(0.993, -0.119));
+        vec3 dyes[5] = vec3[5](C(0x5E9A48), C(0x3E86B8), C(0xC8482A), C(0xF0B040), C(0x7E5AA8));
+        vec3 dye = vec3(0.0);
+        float facing = 0.0, beside = 9.0;
+        for (int i = 0; i < 5; i++) {
+            float k = dot(way, ways[i]);
+            if (k > facing) { facing = k; dye = dyes[i]; beside = r_hub * sqrt(max(1.0 - k * k, 0.0)); }
+        }
+        float frayed = (noise(p * 0.9) - 0.5) * 1.1 + (fine - 0.5) * 0.5;
+        float in_plaza = 1.0 - smoothstep(9.45, 9.55, r_hub + frayed);
+        float in_road = (1.0 - smoothstep(1.75, 1.82, beside + frayed * 0.45)) * (1.0 - smoothstep(13.6, 15.6, r_hub + noise(p * 0.6) * 2.6));
+        in_hub = max(in_plaza, in_road);
+        if (in_hub > 0.0) {
+            vec2 t = paving(p, 1.15);
+            vec3 stone = ramp(C(0xA5937C), C(0xB9A78A), C(0xC9B99C), tones(brush * 0.6 + t.x * 0.3)) * t.x;
+            vec3 inlay = mix(C(0x9A7A48), dye, smoothstep(0.90, 0.985, facing));
+            float line = smoothstep(0.26, 0.22, abs(r_hub - 5.75)) + smoothstep(0.07, 0.04, abs(r_hub - 2.6)) + smoothstep(0.07, 0.04, abs(r_hub - 8.05));
+            // Colour starts at the ring, and runs out along the kerbs of the road.
+            float band = smoothstep(0.60, 0.55, beside) * step(5.9, r_hub) * step(r_hub, 8.05);
+            band += smoothstep(0.17, 0.13, abs(beside - 1.38)) * step(8.05, r_hub);
+            band += smoothstep(0.34, 0.30, beside + abs(fract(r_hub / 2.3) - 0.5) * 1.5) * step(9.2, r_hub);
+            stone = mix(stone, inlay * t.x, clamp(line + band, 0.0, 1.0) * 0.9);
+            paved = mix(C(0x7F6A48), stone, t.y);
+            // Whole slabs hide the ground, so there is none to paint.
+            if (in_hub >= 1.0) return paved;
+        }
+    }
     float steep = smoothstep(0.78, 0.70, n.y + (fine - 0.5) * 0.10);
     float along = abs(n.x) > abs(n.z) ? p.y : p.x;
     float streak = noise(vec2(along * 1.6, w.y * 0.35 + 3.0)), layer = w.y * 1.15 + noise(p * 0.3) * 2.2;
@@ -168,9 +208,12 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
         vec3 stone = ramp(C(0xA3958A), C(0xB9AB9A), C(0xCCBFAA), tones(brush * 0.75 + s.x * 0.25 - 0.02)) * mix(1.0, s.x, 0.6);
         stone = mix(C(0x84705F), stone, 0.35 + 0.65 * s.y);
         vec3 turf = ramp(C(0x6B7B45), C(0x87934F), C(0xA9AB62), tone);
+        // The high country to the west lies under snow; `SNOWLINE` in area_air.blood is the same line.
+        float snow = smoothstep(-126.0, -129.0, p.x + (brush - 0.5) * 9.0);
+        turf = mix(turf, ramp(C(0xB4B8D4), C(0xDCDAE6), C(0xEDE8EC), tones(noise(p * vec2(0.30, 0.55) + 4.0) * 0.7 + fine * 0.3)), snow);
         stone = mix(stone, turf, smoothstep(-1.75, -1.6, d + (brush - 0.5) * 4.6));
         vec3 cliff = ramp(C(0x8E7C88), C(0xBFABA6), C(0xEBDCC8), tones(streak * 0.45 + noise(vec2(layer, 4.0)) * 0.35 + 0.12));
-        cliff = mix(cliff, C(0x66743F), smoothstep(0.60, 0.68, noise(p * 0.8 + w.y * 0.3)) * smoothstep(-3.0, -0.3, w.y));
+        cliff = mix(cliff, mix(C(0x66743F), C(0xDCDAE6), snow), smoothstep(0.60, 0.68, noise(p * 0.8 + w.y * 0.3)) * smoothstep(-3.0, -0.3, w.y));
         sum += v_land.z * mix(stone, cliff, steep);
     }
     if (v_land.w > 0.01) {
@@ -183,24 +226,10 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
         vec3 cliff = ramp(C(0x2C2438), C(0x41354E), C(0x5A4A68), bed);
         sum += v_land.w * mix(ash, cliff, steep);
     }
-    vec2 hub = p, dais = p - vec2(120.0, 0.0);
+    sum = mix(sum, paved, in_hub);
+    vec2 dais = p - vec2(120.0, 0.0);
     float worn = noise(p * 0.6) * 2.6;
-    float in_hub = 1.0 - smoothstep(8.6, 8.7, length(hub) + worn);
     float in_dais = 1.0 - smoothstep(14.6, 14.9, length(dais) + worn * 0.6);
-    if (in_hub > 0.0) {
-        vec2 t = paving(hub, 1.15);
-        float r = length(hub);
-        vec3 stone = ramp(C(0xA5937C), C(0xB9A78A), C(0xC9B99C), tones(brush * 0.6 + t.x * 0.3)) * t.x;
-        // An inlaid ring that takes each road's colour as it faces its gate.
-        vec2 way = hub / max(r, 0.01);
-        vec4 face = max(vec4(dot(way, vec2(-0.058, -0.998)), dot(way, vec2(-0.992, 0.125)), dot(way, vec2(0.124, 0.992)), dot(way, vec2(-0.70, 0.714))), 0.0);
-        face = pow(face, vec4(24.0));
-        vec3 inlay = mix(C(0x9A7A48), (C(0x5E9A48) * face.x + C(0x3E86B8) * face.y + C(0xC8482A) * face.z + C(0xF0B040) * face.w) / max(dot(face, vec4(1.0)), 0.001), clamp(dot(face, vec4(2.5)), 0.0, 1.0));
-        float line = smoothstep(0.26, 0.22, abs(r - 5.75)) + smoothstep(0.07, 0.04, abs(r - 2.6));
-        float spoke = smoothstep(0.93, 0.95, dot(face, vec4(1.0))) * step(5.9, r) * step(r, 8.2);
-        stone = mix(stone, inlay * t.x, clamp(line + spoke, 0.0, 1.0) * 0.9);
-        sum = mix(sum, mix(C(0x7F6A48), stone, t.y), in_hub);
-    }
     if (in_dais > 0.0) {
         vec2 t = paving(dais, 1.5);
         float turn = atan(dais.y, dais.x);
@@ -290,6 +319,14 @@ vec3 fill(vec3 w, float d, float depth, out float glow, out float gleam) {
 float steps(float x) { return 0.55 * smoothstep(0.08, 0.13, x) + 0.45 * smoothstep(0.46, 0.52, x); }
 
 void main() {
+    float gone = 0.0;
+#ifdef FADE
+    vec3 aim = u_hero + vec3(0.0, 0.85, 0.0) - u_eye, from = v_world - u_eye;
+    float along = dot(from, aim) / dot(aim, aim), wide = length(from - aim * along);
+    gone = smoothstep(1.75, 0.85, wide) * smoothstep(0.965, 0.925, along);
+    // Interleaved gradient noise: an even dither without a texture.
+    if (gone * 0.93 > fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) + 0.001) discard;
+#endif
     vec3 n = normalize(v_normal);
     vec3 view = normalize(u_eye - v_world);
     vec3 albedo = v_color;
@@ -341,6 +378,6 @@ void main() {
     c = mix(c, u_fog, clamp(deep + far, 0.0, 1.0));
     o_color = vec4(c, 1.0);
     vec3 side = normalize(vec3(view.z, 0.0, -view.x));
-    float ink = u_kind == 0 ? 1.0 : u_kind == 1 ? (v_mat < -0.3 ? 0.0 : 0.8) : u_kind == 2 ? 0.45 : 0.0;
+    float ink = u_kind == 0 ? 1.0 : u_kind == 1 ? (v_mat < -0.3 || gone > 0.02 ? 0.0 : 0.8) : u_kind == 2 ? 0.45 : 0.0;
     o_ink = vec4(dot(n, side) * 0.5 + 0.5, dot(n, cross(view, side)) * 0.5 + 0.5, ink * (1.0 - far), 1.0);
 }
