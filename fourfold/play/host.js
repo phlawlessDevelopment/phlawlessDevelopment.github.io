@@ -275,11 +275,14 @@ const env = {
   glBindBuffer: (t, id) => gl.bindBuffer(t, things[id]), glBindVertexArray: id => gl.bindVertexArray(things[id]),
   glBindTexture: (t, id) => gl.bindTexture(t, things[id]), glBindFramebuffer: (t, id) => gl.bindFramebuffer(t, things[id]),
   glBindRenderbuffer: (t, id) => gl.bindRenderbuffer(t, things[id]),
-  glBufferData: (t, n, p, usage) => { look(); gl.bufferData(t, u8, usage, p >>> 0, Number(n)); },
+  // A length of 0 would mean "the rest of memory" to WebGL.
+  glBufferData: (t, n, p, usage) => { look(); if (Number(n) === 0) gl.bufferData(t, 0, usage); else gl.bufferData(t, u8, usage, p >>> 0, Number(n)); },
   glEnableVertexAttribArray: i => gl.enableVertexAttribArray(i), glVertexAttribDivisor: (i, n) => gl.vertexAttribDivisor(i, n),
   glVertexAttribPointer: (i, n, kind, norm, stride, at) => gl.vertexAttribPointer(i, n, kind, !!norm, stride, Number(at)),
   glDrawArrays: (m, a, n) => { stats.drawn(n); gl.drawArrays(m, a, n); },
   glDrawArraysInstanced: (m, a, n, k) => { stats.drawn(n * k); gl.drawArraysInstanced(m, a, n, k); },
+  glDrawElementsInstanced: (m, n, kind, at, k) => { stats.drawn(n * k); gl.drawElementsInstanced(m, n, kind, Number(at), k); },
+  glDrawElements: (m, n, kind, at) => { stats.drawn(n); gl.drawElements(m, n, kind, Number(at)); },
   glCreateShader: kind => keep_thing(gl.createShader(kind)), glCreateProgram: () => keep_thing(gl.createProgram()),
   glShaderSource: (id, _n, p) => { look(); gl.shaderSource(things[id], cstr(i32[p >> 2])); },
   glCompileShader: id => gl.compileShader(things[id]),
@@ -323,7 +326,7 @@ const env = {
 };
 // Calls that need no translation at all.
 for (const name of ["glEnable", "glDisable", "glViewport", "glClearColor", "glClear", "glBlendFunc", "glDepthFunc", "glCullFace", "glPolygonOffset",
-  "glActiveTexture", "glReadBuffer", "glBlitFramebuffer", "glRenderbufferStorageMultisample"]) {
+  "glActiveTexture", "glGenerateMipmap", "glReadBuffer", "glBlitFramebuffer", "glRenderbufferStorageMultisample"]) {
   const plain = name[2].toLowerCase() + name.slice(3);
   env[name] = (...a) => gl[plain](...a);
 }
@@ -343,7 +346,12 @@ function file(name) {
 try {
   say("Unrolling the map…");
   const module = get("fourfold.wasm").then(r => WebAssembly.compileStreaming(r));
-  await Promise.all(["font.sdf", "font.txt", ...shaders].map(async n => files.set(n, new Uint8Array(await (await get("assets/" + n)).arrayBuffer()))));
+  const models = (await (await get("assets/models.txt")).text()).split("\n").filter(Boolean);
+  const bytes = async body => new Uint8Array(await new Response(body).arrayBuffer());
+  await Promise.all([
+    ...["font.sdf", "font.txt", "wren.bin", ...shaders].map(async n => files.set(n, await bytes((await get("assets/" + n)).body))),
+    ...models.map(async n => files.set(n, await bytes((await get(`assets/${n}z`)).body.pipeThrough(new DecompressionStream("gzip"))))),
+  ]);
   const compiled = await module;
   // An import nobody wrote should name itself, not fail to link.
   for (const { name } of WebAssembly.Module.imports(compiled)) env[name] ??= () => { throw new Error(`${name} is not in web/host.js`); };
