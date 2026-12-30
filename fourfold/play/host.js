@@ -219,7 +219,7 @@ const env = {
   host_keep: (name, value) => { if (query.has("start")) return 1; try { localStorage.setItem("fourfold/" + cstr(name), cstr(value)); return 1; } catch { return 0; } },
 
   SDL_Init: flags => { if (flags === 0x10) return typeof AudioContext === "function" ? 1 : 0; return 1; },
-  SDL_Quit: () => {}, SDL_SetHint: () => 1, SDL_GL_SetAttribute: () => 1, SDL_GL_SetSwapInterval: () => 1,
+  SDL_Quit: () => {}, SDL_SetHint: () => 1, SDL_GL_SetAttribute: () => 1, SDL_GL_SetSwapInterval: () => 1, SDL_GL_ExtensionSupported: () => 0,
   SDL_CreateWindow: () => 1, SDL_SetWindowIcon: () => 1, SDL_GetError: () => oops,
   SDL_GL_CreateContext: () => {
     gl = canvas.getContext("webgl2", { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: "high-performance", preserveDrawingBuffer: query.has("keep") });
@@ -331,7 +331,7 @@ const env = {
   glDrawBuffers: (n, p) => { look(); gl.drawBuffers([...i32.subarray(p >> 2, (p >> 2) + n)]); },
 };
 // Calls that need no translation at all.
-for (const name of ["glEnable", "glDisable", "glViewport", "glClearColor", "glClear", "glBlendFunc", "glDepthFunc", "glCullFace", "glPolygonOffset",
+for (const name of ["glFlush", "glEnable", "glDisable", "glViewport", "glClearColor", "glClear", "glBlendFunc", "glDepthFunc", "glCullFace", "glPolygonOffset",
   "glActiveTexture", "glGenerateMipmap", "glReadBuffer", "glBlitFramebuffer", "glRenderbufferStorageMultisample"]) {
   const plain = name[2].toLowerCase() + name.slice(3);
   env[name] = (...a) => gl[plain](...a);
