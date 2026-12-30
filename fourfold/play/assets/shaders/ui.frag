@@ -7,6 +7,7 @@ flat in vec4 v_kind;
 uniform sampler2D u_font;
 uniform sampler2D u_picture;
 uniform float u_time;
+uniform vec2 u_size;
 out vec4 o_color;
 float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float noise(vec2 p) {
@@ -89,6 +90,13 @@ float icon(int id, vec2 p) {
 void main() {
     int kind = int(v_kind.x + 0.5);
     vec4 c = v_color;
+    // Clip the map's ground strokes to the inside of the page as it pans.
+    if (kind == 13) {
+        float margin = max(18.0, (u_size.x - 1130.0) * 0.5);
+        if (v_page.x < margin + 258.0 || v_page.x > u_size.x - margin - 20.0 ||
+            v_page.y < 48.0 || v_page.y > 672.0) discard;
+        kind = 12;
+    }
     if (kind == 12) {                   // stroke with round ends: half length in y, radius in z, fraying in w
         float d = length(vec2(max(abs(v_uv.x) - v_kind.y, 0.0), v_uv.y)) - v_kind.z;
         if (v_kind.w > 0.0) {
@@ -100,10 +108,6 @@ void main() {
     } else if (kind == 11) {
         float angle = fract(atan(v_uv.x, -v_uv.y) / 6.2831853 + 1.0);
         c.a *= ink(abs(length(v_uv) - 0.93) - 0.045) * step(angle, v_kind.y);
-    } else if (kind == 10) {
-        float ends = 0.14 * noise(v_uv * vec2(4.0, 28.0)) + 0.08 * noise(v_uv * vec2(12.0, 380.0));
-        float d = v_uv.x + ends - v_kind.y * 1.24;
-        c.a *= smoothstep(-0.012, 0.012, d);
     } else if (kind == 9) {
         vec2 p = v_uv;
         vec2 edge = v_kind.yz - abs(p);

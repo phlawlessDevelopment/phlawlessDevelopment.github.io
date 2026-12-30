@@ -51,11 +51,6 @@ float noise(vec2 p) {
     return texture(u_noise, (i + f * f * (3.0 - 2.0 * f) + 0.5) / 64.0).r;
 }
 float tones(float v) { return 0.5 * smoothstep(0.38, 0.43, v) + 0.5 * smoothstep(0.55, 0.60, v); }
-// The same tones with edges as sharp as the pixels allow, for cliffs whose paint stretches over a slope.
-float cuts(float v) {
-    float w = clamp(fwidth(v) * 1.2, 0.006, 0.03);
-    return 0.5 * smoothstep(0.405 - w, 0.405 + w, v) + 0.5 * smoothstep(0.575 - w, 0.575 + w, v);
-}
 vec3 ramp(vec3 a, vec3 b, vec3 c, float t) { return t < 0.5 ? mix(a, b, t * 2.0) : mix(b, c, t * 2.0 - 1.0); }
 // Which way the sun stands, on the ground.
 vec2 sunward() { return normalize(u_sun.xz + 1e-4); }
@@ -137,6 +132,29 @@ vec3 heads(vec2 p) {
 }
 vec3 cloud(float lit) { return ramp(C(0xAE9CBE), C(0xE4BDB4), C(0xFFE2BC), lit); }
 
+// Under the ground in Earth, Water and Air: great broken slabs worn down the middle, rubble at the foot of the walls.
+// Fire and the King's country have rock of their own already. `own` is the share of plain earth.
+vec3 below(vec2 p, float d, vec4 a, vec4 b, float bed, float ledge, float steep, float own, float px) {
+    float brush = a.r * 0.55 + b.r * 0.45, drift = smoothstep(0.28, 0.72, brush), wet = v_land.x, high = v_land.z;
+    vec3 low = own * C(0x5B4634) + wet * C(0x3E5560) + high * C(0x625C78);
+    vec3 mid = own * C(0x77603F) + wet * C(0x54707A) + high * C(0x7F7894);
+    vec3 top = own * C(0x957C58) + wet * C(0x769399) + high * C(0xA49DB2);
+    vec3 q = plates(p * 0.44 + (b.rg - 0.5) * 0.14);
+    vec4 s = vec4(min(q.x / 0.44, 0.13), q.z, q.y, fract(q.y * 13.7));
+    vec3 slab = dress(ramp(low, mid, top, drift * 0.6 + q.y * 0.4), s, a, low * 0.42, 0.030, px);
+    // Hairlines across some of them, and feet have polished the way through.
+    vec3 h = plates(p * 1.15 + 17.0);
+    slab *= 1.0 - 0.22 * smoothstep(0.045, 0.015, h.x) * step(0.55, q.y);
+    slab *= 1.0 + 0.16 * smoothstep(-2.0, -4.6, d + (brush - 0.5) * 3.0);
+    vec3 g = plates(p * 2.3 + 5.0);
+    vec3 rubble = dress(mix(low, mid, 0.15 + 0.6 * g.y), vec4(min(g.x / 2.3, 0.13), g.z, g.y, fract(g.y * 13.7)), a, low * 0.34, 0.016, px);
+    slab = mix(slab, rubble, smoothstep(-1.55, -1.40, d + (brush - 0.5) * 4.2 + (a.g - 0.5) * 0.7));
+    // Something always grows: pale moss, weed, or frost.
+    vec3 life = own * C(0x5F6B3A) + wet * C(0x2F7466) + high * C(0xB7C3E6);
+    slab = mix(slab, life * (0.70 + 0.55 * a.g), 0.75 * smoothstep(0.60, 0.65, b.g * 0.6 + a.r * 0.4) * smoothstep(-3.4, -1.6, d));
+    return mix(slab, ramp(low * 0.62, mid * 0.78, top * 0.92, bed) * ledge, steep);
+}
+
 // Terrain. `d` is metres past the edge of the path, `steep` 1 on cliffs.
 vec3 land(vec3 w, float d, vec3 n, out float glow) {
     vec2 p = w.xz;
@@ -162,8 +180,10 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
             if (k > facing) { facing = k; dye = dyes[i]; beside = r_hub * sqrt(max(1.0 - k * k, 0.0)); }
         }
         float frayed = (a.r - 0.5) * 1.3 + (a.g - 0.5) * 0.35;
+        // The fifth way goes down: its paving is only the landing of the stair.
+        float ends = dot(way, ways[4]) >= facing ? 11.8 : 13.6;
         float in_plaza = 1.0 - smoothstep(9.45, 9.55, r_hub + frayed);
-        float in_road = (1.0 - smoothstep(1.75, 1.82, beside + frayed * 0.45)) * (1.0 - smoothstep(13.6, 15.6, r_hub + brush * 2.6));
+        float in_road = (1.0 - smoothstep(1.75, 1.82, beside + frayed * 0.45)) * (1.0 - smoothstep(ends, ends + 2.0, r_hub + brush * 2.6));
         in_hub = max(in_plaza, in_road);
         if (in_hub > 0.0) {
             vec4 t = paving(p, 1.15);
@@ -190,6 +210,7 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
     float split = wall_at.x * (0.34 + 0.4 * own_bed) + own_bed * 9.0 + (side.r - 0.5) * 0.5, block_at = fract(split);
     ledge *= (0.90 + 0.22 * hash(vec2(floor(split), floor(layer)))) * mix(0.62, 1.0, smoothstep(0.0, 0.045, block_at)) * (1.0 + 0.16 * smoothstep(0.90, 0.97, block_at));
     float own = max(0.0, 1.0 - dot(v_land, vec4(1.0)));
+    if (w.x > 900.0 && own + v_land.x + v_land.z > 0.99) return below(p, d, a, b, bed, ledge, steep, own, px);
     vec3 sum = vec3(0.0);
     if (own > 0.01) {
         // Ochre earth: trodden in the middle, meadow toward the edges and up on the shelves.
@@ -281,7 +302,7 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
         sum += v_land.w * mix(ash, cliff, steep);
     }
     sum = mix(sum, paved, in_hub);
-    vec2 dais = p - vec2(120.0, 0.0);
+    vec2 dais = p - vec2(600.0, 0.0);
     float in_dais = 1.0 - smoothstep(14.6, 14.9, length(dais) + a.r * 1.56);
     if (in_dais > 0.0) {
         vec4 t = paving(dais, 1.5);
@@ -458,7 +479,7 @@ void main() {
 #ifdef SKIN
     float glow = 0.0, gleam = 0.0;
 #else
-    float glow = u_kind < 2 ? max(v_mat > 3.0 ? v_mat - 3.0 : v_mat, 0.0) : 0.0, gleam = 0.0;
+    float glow = u_kind < 2 ? max(v_mat, 0.0) : 0.0, gleam = 0.0;
 #endif
 #ifdef SKIN
     albedo = pow(texture(u_skin, v_uv).rgb, vec3(2.2)) * (gl_FrontFacing || v_look != 2 ? 1.0 : 0.62) * v_color;

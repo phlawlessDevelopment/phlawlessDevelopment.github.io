@@ -68,6 +68,9 @@ void main() {
     v_flash = 0.0;
 #else
     vec4 share = vec4(a_shares.xyz, max(0.0, 1.0 - a_shares.x - a_shares.y - a_shares.z));
+    // Shares are rounded to bytes. Far from the middle of the world the least crumb of a wrong bone shows.
+    if (share.w < 0.02) share.w = 0.0;
+    share /= share.x + share.y + share.z + share.w;
     vec4 r0 = vec4(0.0), r1 = vec4(0.0), r2 = vec4(0.0);
     for (int i = 0; i < 4; i++) {
         int at = int(a_bones[i] + 0.5) * 3;
@@ -90,11 +93,6 @@ void main() {
         vec2 off = w.xz - u_hero.xz;
         float near = max(0.0, 1.0 - length(off) / 1.3) * step(w.y, 1.4);
         w.xz += normalize(off + 0.001) * near * k * 0.7;
-    }
-    if (a_mat > 3.0 && u_kind == 1) {
-        // Flames lick upward.
-        float k = sin(u_time * 9.0 + w.y * 6.0 + w.x * 3.0), j = sin(u_time * 13.0 + w.y * 9.0 + w.z * 5.0);
-        w += vec3(k * 0.045 + j * 0.02, j * 0.05, j * 0.035);
     }
     // Columns of the upper 3x3; dividing by their squared length undoes non-uniform scale.
     vec3 c0 = vec3(i_r0.x, i_r1.x, i_r2.x), c1 = vec3(i_r0.y, i_r1.y, i_r2.y), c2 = vec3(i_r0.z, i_r1.z, i_r2.z);
