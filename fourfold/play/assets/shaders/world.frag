@@ -166,7 +166,7 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
     float px = clamp(length(fwidth(p)) * 0.6, 0.008, 0.08);
     float brush = a.r * 0.55 + b.r * 0.45, fine = a.a, drift = smoothstep(0.28, 0.72, brush);
     vec3 paved = vec3(0.0);
-    float in_hub = 0.0;
+    float cover = 0.0;
     float r_hub = length(p);
     if (r_hub < 17.5) {
         // The round plaza, and a paved road out through each gate with its element's colour down both sides.
@@ -184,8 +184,8 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
         float ends = dot(way, ways[4]) >= facing ? 11.8 : 13.6;
         float in_plaza = 1.0 - smoothstep(9.45, 9.55, r_hub + frayed);
         float in_road = (1.0 - smoothstep(1.75, 1.82, beside + frayed * 0.45)) * (1.0 - smoothstep(ends, ends + 2.0, r_hub + brush * 2.6));
-        in_hub = max(in_plaza, in_road);
-        if (in_hub > 0.0) {
+        cover = max(in_plaza, in_road);
+        if (cover > 0.0) {
             vec4 t = paving(p, 1.15);
             vec3 stone = ramp(C(0xA5937C), C(0xB9A78A), C(0xC9B99C), drift * 0.7 + t.z * 0.3);
             vec3 inlay = mix(C(0x9A7A48), dye, smoothstep(0.90, 0.985, facing));
@@ -198,8 +198,26 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
             stone = mix(stone, inlay, clamp(line + band, 0.0, 1.0) * (0.92 - 0.35 * smoothstep(0.62, 0.80, fine)));
             paved = dress(stone, t, a, C(0x75603F), 0.022, px);
             // Whole slabs hide the ground, so there is none to paint.
-            if (in_hub >= 1.0) return paved;
+            if (cover >= 1.0) return paved;
         }
+    }
+    // The King's dais and the plaza never overlap. Reuse the paving blend at the rim.
+    vec2 dais = p - vec2(600.0, 0.0);
+    float in_dais = 1.0 - smoothstep(14.6, 14.9, length(dais) + a.r * 1.56);
+    if (in_dais > 0.0) {
+        vec4 t = paving(dais, 1.5);
+        float turn = atan(dais.y, dais.x);
+        vec3 stone = ramp(C(0x5C5670), C(0x6F6880), C(0x857C94), drift * 0.65 + t.z * 0.35);
+        float r = length(dais);
+        float line = smoothstep(0.14, 0.10, abs(r - 9.0)) + smoothstep(0.10, 0.07, abs(r - 13.5)) + smoothstep(0.10, 0.07, abs(r - 3.0));
+        // Four winds in gold between the rings, each curling into the next.
+        float curl = abs(sin(turn * 2.0 + r * 0.62)) * r * 0.5, wide = 0.42 * smoothstep(3.2, 5.6, r) * smoothstep(8.9, 6.4, r);
+        line += smoothstep(wide, wide - 0.05, curl) * step(0.06, wide);
+        stone = mix(stone, C(0xC89A4C), min(line, 1.0) * (0.88 - 0.35 * smoothstep(0.62, 0.80, fine)));
+        paved = dress(stone, t, a, C(0x352C44), 0.018, px);
+        // This far east only basalt can still contribute a glow through the paving.
+        if (in_dais >= 1.0 && v_land.y <= 0.01) return paved;
+        cover = in_dais;
     }
     float steep = smoothstep(0.78, 0.70, n.y + (fine - 0.5) * 0.14);
     // Beds of rock: each its own tone, with a lit ledge on top and shade tucked under the next.
@@ -301,22 +319,7 @@ vec3 land(vec3 w, float d, vec3 n, out float glow) {
         vec3 cliff = ramp(C(0x2C2438), C(0x41354E), C(0x5A4A68), bed) * ledge;
         sum += v_land.w * mix(ash, cliff, steep);
     }
-    sum = mix(sum, paved, in_hub);
-    vec2 dais = p - vec2(600.0, 0.0);
-    float in_dais = 1.0 - smoothstep(14.6, 14.9, length(dais) + a.r * 1.56);
-    if (in_dais > 0.0) {
-        vec4 t = paving(dais, 1.5);
-        float turn = atan(dais.y, dais.x);
-        vec3 stone = ramp(C(0x5C5670), C(0x6F6880), C(0x857C94), drift * 0.65 + t.z * 0.35);
-        float r = length(dais);
-        float line = smoothstep(0.14, 0.10, abs(r - 9.0)) + smoothstep(0.10, 0.07, abs(r - 13.5)) + smoothstep(0.10, 0.07, abs(r - 3.0));
-        // Four winds in gold between the rings, each curling into the next.
-        float curl = abs(sin(turn * 2.0 + r * 0.62)) * r * 0.5, wide = 0.42 * smoothstep(3.2, 5.6, r) * smoothstep(8.9, 6.4, r);
-        line += smoothstep(wide, wide - 0.05, curl) * step(0.06, wide);
-        stone = mix(stone, C(0xC89A4C), min(line, 1.0) * (0.88 - 0.35 * smoothstep(0.62, 0.80, fine)));
-        sum = mix(sum, dress(stone, t, a, C(0x352C44), 0.018, px), in_dais);
-    }
-    return sum;
+    return mix(sum, paved, cover);
 }
 
 // What fills the drops. Returns colour; `glow` is the share that shines by itself.
@@ -500,7 +503,9 @@ void main() {
     vec3 light = mix(u_bounce, u_sky, n.y * 0.5 + 0.5) + u_sun_color * steps(ndl) * lit;
     light += u_under * exp(-max(v_world.y - u_haze.x, 0.0) * 0.55) * (0.6 - 0.4 * n.y);
     vec3 lamps = vec3(0.0);
-    for (int i = 0; i < u_lamp_count; i++) {
+    // A fixed bound lets the driver unroll the loop and read each lamp at a constant offset.
+    for (int i = 0; i < 8; i++) {
+        if (i >= u_lamp_count) continue;
         vec4 l = u_lamps[i * 2];
         vec3 d = l.xyz - v_world;
         float r2 = dot(d, d), k = 1.0 - r2 / (l.w * l.w);
