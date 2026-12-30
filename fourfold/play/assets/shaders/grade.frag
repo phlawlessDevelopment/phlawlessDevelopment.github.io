@@ -13,6 +13,31 @@ out vec4 o_color;
 float reach(float z) { return 480.0 / (122.0 - (z * 2.0 - 1.0) * 118.0); }
 
 // Pencil lines where one thing stops in front of another, and along hard creases.
+float lines(ivec2 at, ivec2 size, int w, vec4 mid, float z, bool creases) {
+    float line = 0.0;
+    for (int i = 0; i < 4; i++) {
+        ivec2 o = i == 0 ? ivec2(w, 0) : i == 1 ? ivec2(0, w) : i == 2 ? ivec2(w, w) : ivec2(w, -w);
+        ivec2 hi = min(at + o, size - 1), lo = clamp(at - o, ivec2(0), size - 1);
+        float za = reach(texelFetch(u_depth, hi, 0).r), zb = reach(texelFetch(u_depth, lo, 0).r);
+        // A second difference ignores slopes seen edge on.
+        float jump = abs(za + zb - 2.0 * z) / z;
+        if (!creases) {
+            if (jump <= 0.012) continue;
+            // Only the nearest surface can contribute an outline.
+            float own = min(za, zb) < z ? texelFetch(u_ink, za < zb ? hi : lo, 0).b : mid.b;
+            line = max(line, own * smoothstep(0.012, 0.030, jump));
+            continue;
+        }
+        vec4 a = texelFetch(u_ink, hi, 0), b = texelFetch(u_ink, lo, 0);
+        // The nearest surface owns the outline, so grass in front of a wall stays clean.
+        float own = za < zb ? (za < z ? a.b : mid.b) : (zb < z ? b.b : mid.b);
+        line = max(line, own * smoothstep(0.012, 0.030, jump));
+        float crease = length(a.rg - b.rg) * 2.0;
+        float flatness = 1.0 - smoothstep(0.02, 0.05, abs(za - zb) / z);
+        line = max(line, 0.75 * step(0.6, min(a.b, b.b)) * smoothstep(0.55, 0.95, crease) * flatness);
+    }
+    return line;
+}
 float ink() {
     ivec2 size = textureSize(u_depth, 0);
     ivec2 at = ivec2(v_uv * vec2(size));
@@ -20,22 +45,9 @@ float ink() {
     float z = reach(texelFetch(u_depth, at, 0).r);
     // Lines keep the same share of the frame at any resolution.
     int w = max(1, int(float(size.y) / 1080.0 * 1.4 + 0.5));
-    float line = 0.0;
-    vec2 bend = vec2(0.0);
-    for (int i = 0; i < 4; i++) {
-        ivec2 o = i == 0 ? ivec2(w, 0) : i == 1 ? ivec2(0, w) : i == 2 ? ivec2(w, w) : ivec2(w, -w);
-        ivec2 hi = min(at + o, size - 1), lo = clamp(at - o, ivec2(0), size - 1);
-        vec4 a = texelFetch(u_ink, hi, 0), b = texelFetch(u_ink, lo, 0);
-        float za = reach(texelFetch(u_depth, hi, 0).r), zb = reach(texelFetch(u_depth, lo, 0).r);
-        // The nearest surface owns the outline, so grass in front of a wall stays clean.
-        float own = za < zb ? (za < z ? a.b : mid.b) : (zb < z ? b.b : mid.b);
-        // A second difference ignores slopes seen edge on.
-        float jump = abs(za + zb - 2.0 * z) / z;
-        line = max(line, own * smoothstep(0.012, 0.030, jump));
-        float crease = length(a.rg - b.rg) * 2.0;
-        float flatness = 1.0 - smoothstep(0.02, 0.05, abs(za - zb) / z);
-        line = max(line, 0.75 * step(0.6, min(min(a.b, b.b), mid.b)) * smoothstep(0.55, 0.95, crease) * flatness);
-    }
+    // Terrain and painted figures take outlines without creases. Keep the normal
+    // samples and the crease calculation out of that loop altogether.
+    float line = mid.b < 0.6 ? lines(at, size, w, mid, z, false) : lines(at, size, w, mid, z, true);
     return line * smoothstep(60.0, 28.0, z);
 }
 // Straight up to 0.6 so a painted colour comes out as it was mixed, then a shoulder for light.
