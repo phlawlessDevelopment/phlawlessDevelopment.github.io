@@ -219,6 +219,32 @@ void main() {
         if (u + fork < .23 && d < -.09) c = vec3(2.7,1.86,.6);
         a = cut(d);
         solid = .98;
+    } else if (kind == 32) {            // daylight through a crack: broad, and gone before the floor
+        float w = mix(.52, .34, y);
+        float haze = .72 + .42*noise(vec2(x*2.2 + v_kind.y, y*.8 - u_time*.05));
+        a = exp(-x*x/(w*w)) * haze * smoothstep(1., .72, abs(x));
+        a *= smoothstep(.04, .42, y) * smoothstep(1., .55, y);
+    } else if (kind == 33) {            // three threads of drips, y up, half width in metres in b
+        for (int i = 0; i < 3; i++) {
+            float n = hash(vec2(float(i)*7.3, v_kind.y));
+            float line = abs(x - (n*1.5 - .75)) * v_kind.z;
+            float fall = fract(y*1.3 + u_time*(.62 + .3*n) + n*5.);
+            float drop = smoothstep(.0, .015, fall) * smoothstep(.13, .015, fall);
+            a += smoothstep(.022, .006, line) * (.10 + drop);
+        }
+        a *= smoothstep(1., .8, y);
+    } else if (kind == 34) {            // dust combed by the wind: long, thin, bending one way
+        vec2 p = vec2(v_world.x, v_world.z);
+        float along = dot(p, vec2(.81, -.58)), over = dot(p, vec2(.58, .81));
+        over += .018*(along-388.)*(along-388.) + .7*noise(p*.12);
+        float broad = noise(vec2(along*.10, over*1.5));
+        float fine = noise(vec2(along*.22 + 40., over*4.6));
+        a = smoothstep(.42, .72, broad*.62 + fine*.38);
+        a *= .45 + .9*noise(p*.21 + 7.);
+        a *= smoothstep(1., .68, r);
+        solid = 1.;
+    } else if (kind == 35) {            // a pool of daylight: no hot middle, no edge
+        a = smoothstep(1., .1, r + .22*(noise(v_uv*2.3 + v_kind.y) - .5));
     }
     a *= v_color.w;
     o_color = vec4(c * a, a * solid);
