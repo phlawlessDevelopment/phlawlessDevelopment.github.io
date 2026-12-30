@@ -30,14 +30,15 @@ const alloc = n => { const p = Number(wasm.blood_alloc(n, 16)) >>> 0; look(); if
 
 // ---- Suspending ----------------------------------------------------------------------------------
 const STACK = 1 << 16;
-let nap = 0, waking = false, woke, asleep;
+let nap = 0, waking = false, woke, asleep, swapping = false;
 /// Runs `wait` with the game suspended, then hands its result back as the import's return value.
-function suspend(wait) {
+function suspend(wait, frame = false) {
   if (waking) {
     wasm.asyncify_stop_rewind();
     waking = false;
     return woke;
   }
+  swapping = frame;
   asleep = wait();
   look();
   i32[nap >> 2] = nap + 8;
@@ -49,14 +50,15 @@ async function play() {
   let result = wasm.web_main();
   while (asleep) {
     wasm.asyncify_stop_unwind();
-    const wait = asleep;
+    const wait = asleep, frame = swapping;
     asleep = null;
+    swapping = false;
     woke = await wait;
     waking = true;
     wasm.asyncify_start_rewind(nap);
     const from = performance.now();
     result = wasm.web_main();
-    stats.add(performance.now() - from);
+    if (frame) stats.add(performance.now() - from);
   }
   return result;
 }
@@ -117,7 +119,8 @@ function fit() {
   if (canvas.width !== pw) canvas.width = pw;
   if (canvas.height !== ph) canvas.height = ph;
 }
-const codes = { Enter: 40, Escape: 41, Backspace: 42, Tab: 43, Space: 44, F11: 68, ArrowRight: 79, ArrowLeft: 80, ArrowDown: 81, ArrowUp: 82, ShiftLeft: 225, ShiftRight: 229, NumpadEnter: 88 };
+const codes = { Enter: 40, Escape: 41, Backspace: 42, Tab: 43, Space: 44, Delete: 76, ArrowRight: 79, ArrowLeft: 80, ArrowDown: 81, ArrowUp: 82, ShiftLeft: 225, ShiftRight: 229, NumpadEnter: 88 };
+for (let i = 1; i <= 12; i++) codes["F" + i] = 57 + i;
 for (let i = 0; i < 26; i++) codes["Key" + String.fromCharCode(65 + i)] = 4 + i;
 for (let i = 1; i < 10; i++) codes["Digit" + i] = 29 + i;
 codes.Digit0 = 39;
@@ -223,7 +226,10 @@ const env = {
     return gl && gl.getExtension("EXT_color_buffer_float") ? 1 : 0;
   },
   SDL_GetTicksNS: () => BigInt(Math.round(performance.now() * 1e6)),
-  SDL_GL_SwapWindow: () => suspend(() => new Promise(done => requestAnimationFrame(() => { poll_pads(); ease(); fit(); done(1); }))),
+  SDL_GL_SwapWindow: () => suspend(() => new Promise(done => {
+    if (!stats.frames) say("");
+    requestAnimationFrame(() => { poll_pads(); ease(); fit(); done(1); });
+  }), true),
   SDL_GetWindowSize: (_, w, h) => { look(); i32[w >> 2] = innerWidth; i32[h >> 2] = innerHeight; return 1; },
   SDL_GetWindowSizeInPixels: (_, w, h) => { look(); i32[w >> 2] = canvas.width; i32[h >> 2] = canvas.height; return 1; },
   SDL_SetWindowFullscreen: (_, on) => {
@@ -307,7 +313,7 @@ const env = {
     let at = known.get(slot);
     if (at === undefined) {
       const place = gl.getUniformLocation(things[id], cstr(name));
-      known.set(slot, at = place ? places.push(place) - 1 : 0);
+      known.set(slot, at = place ? places.push(place) - 1 : -1);
     }
     return at;
   },
@@ -363,7 +369,6 @@ try {
   oops = alloc(why.length);
   u8.set(why, oops);
   fit();
-  say("");
   canvas.focus();
   window.fourfold = { stats, events: push };
   if (await play() === 0) say("Until next time.\nReload the page to walk again.");
