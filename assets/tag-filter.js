@@ -4,6 +4,7 @@
 // ?tags= so a filtered view can be shared.
 (() => {
   const TAG_GROUPS = [
+    ["Type", "any", ["Web app"]],
     ["Platform", "any", ["Browser", "Desktop", "Android"]],
     ["Players", "any", ["Local co-op", "Local versus", "Async PvP"]],
     ["Genre", "all", ["Action RPG", "Arcade", "Brawler", "Autobattler", "Deckbuilder", "Tactics", "Tabletop", "Puzzle", "Idle", "Strategy"]],
@@ -93,7 +94,7 @@
       shown += on;
     });
     counts.forEach(n => { n.textContent = shown; });
-    unit.textContent = shown === 1 ? "game" : "games";
+    unit.textContent = shown === 1 ? "project" : "projects";
     noMatch.hidden = shown > 0;
     shortcuts.forEach(button => {
       const key = button.dataset.filter;
@@ -101,9 +102,9 @@
       button.setAttribute("aria-pressed", String(active));
     });
 
-    // Each option counts the games that have that tag and match every other
+    // Each option counts the projects that have that tag and match every other
     // filter. In an "any" group its siblings are ignored, so Android counts
-    // Android games even while Browser is ticked.
+    // Android projects even while Browser is ticked.
     boxes.forEach((row, k) => {
       const input = row.querySelector("input");
       const g = groupOf.get(k);

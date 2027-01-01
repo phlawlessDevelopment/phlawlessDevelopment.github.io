@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#fcfbf7" />
+    <title>Terrarium Studio · Understory</title>
+    <link rel="icon" href="./assets/icon-CqEZtN_Z.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-CHhlluW7.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/three-core-CMnB2heG.js">
+    <link rel="modulepreload" crossorigin href="./assets/webgl-SIFa8b_o.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-5-IGF5Cq.css">
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2052%2052'%20fill='%23244d38'%3e%3cpath%20fill-rule='evenodd'%20d='M26%201a24%2024%200%201%201-.01%2048A24%2024%200%200%201%2026%201m0%201.8a22.2%2022.2%200%201%200%20.01%2044.4A22.2%2022.2%200%200%200%2026%202.8'/%3e%3cpath%20d='M24%2047C20%2036%2021%2023%2030%2012c-6%2012-7%2024-3%2035Z'/%3e%3cpath%20d='M23%2030C15%2021%2025%2010%2036%207c.4%209-2%2017-11%2022%201-6%203-10%207-16-5%205-7%2010-9%2017M25%2041C15%2039%209%2033%209%2021c9%204%2013%208%2014%2016l-9-9%2011%2013m2-1c0-10%209-16%2017-17-2%2011-10%2016-17%2018l11-12z'/%3e%3c/svg%3e" alt="" />Understory</div>
+      <span class="subtitle">Terrarium Studio</span>
+      <nav>
+        <button data-action="help" aria-label="How it works">
+          <i data-lucide="circle-help"></i><span>How it works</span>
+        </button>
+        <button data-action="save" class="save" disabled>
+          <i data-lucide="bookmark"></i><span>Save design</span>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="workspace" aria-label="3D workspace">
+        <canvas id="shade" aria-hidden="true"></canvas>
+        <canvas
+          id="scene"
+          tabindex="0"
+          aria-label="Interactive terrarium. Drag empty space to orbit. Select a piece to edit."
+        ></canvas>
+        <div id="grip" aria-hidden="true" hidden><i data-lucide="move"></i></div>
+        <div class="scene-top">
+          <div>
+            <button class="name" data-action="rename">
+              <h1 id="title">Woodland Retreat</h1>
+              <i data-lucide="pencil"></i>
+            </button>
+            <div class="fit">
+              <div id="status" role="status">Preparing studio…</div>
+              <button data-action="fit" hidden>Fit all</button>
+            </div>
+          </div>
+          <div class="history toolbar">
+            <button data-action="undo" title="Undo" disabled><i data-lucide="undo-2"></i></button>
+            <button data-action="redo" title="Redo" disabled><i data-lucide="redo-2"></i></button>
+            <span class="divider"></span>
+            <button data-action="clear" title="Clear all elements" disabled>
+              <i data-lucide="trash-2"></i>
+            </button>
+          </div>
+        </div>
+        <div class="scene-bottom">
+          <div class="hint"><i data-lucide="rotate-3d"></i>Drag to rotate</div>
+          <div class="toolbar view">
+            <button data-view="out" title="Zoom out"><i data-lucide="minus"></i></button>
+            <button data-view="in" title="Zoom in"><i data-lucide="plus"></i></button>
+            <span class="divider"></span>
+            <button data-view="above" title="Toggle top view"><i data-lucide="box"></i></button>
+            <button data-view="home" title="Reset view"><i data-lucide="scan"></i></button>
+          </div>
+          <button class="expand toolbar" data-action="expand" title="Expand view">
+            <i data-lucide="maximize-2"></i>
+          </button>
+        </div>
+        <div id="toast" role="status" hidden></div>
+      </section>
+      <aside id="builder" aria-label="Customise your terrarium">
+        <aside id="editor" hidden>
+          <div class="edit-head">
+            <div><strong id="current"></strong><small class="warn" id="problem"></small></div>
+            <button data-action="center" title="Centre on soil"><i data-lucide="locate"></i></button>
+            <button data-action="duplicate" title="Duplicate"><i data-lucide="copy"></i></button>
+            <button data-action="remove" title="Remove"><i data-lucide="trash-2"></i></button>
+            <button data-action="close" title="Deselect"><i data-lucide="x"></i></button>
+          </div>
+          <div class="sliders"></div>
+        </aside>
+        <div class="catalog">
+          <div class="section-title">
+            <h2>Choose a jar</h2>
+            <span id="size"></span>
+          </div>
+          <div id="vessels" class="grid"></div>
+          <div class="rule"></div>
+          <h2>Add elements</h2>
+          <div id="filters"></div>
+          <div id="elements" class="grid"></div>
+        </div>
+        <footer>
+          <div class="cost">
+            <button data-action="summary" disabled>
+              <i data-lucide="layers"></i>Your design <span id="count"></span
+              ><i data-lucide="chevron-up"></i></button
+            ><strong id="total"></strong>
+          </div>
+          <button data-action="submit" class="primary" disabled>
+            Submit design <i data-lucide="arrow-right"></i>
+          </button>
+        </footer>
+      </aside>
+    </main>
+    <input id="import" type="file" accept=".json,application/json" hidden />
+    <dialog id="sheet" aria-labelledby="dialogTitle">
+      <div class="section-title">
+        <h2 id="dialogTitle"></h2>
+        <button data-action="dismiss" title="Close dialog"><i data-lucide="x"></i></button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
